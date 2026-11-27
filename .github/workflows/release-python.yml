@@ -1,0 +1,47 @@
+name: Release Python SDK
+
+# Publishes packages/sdk-python to PyPI when a tag like py-v0.1.0 is pushed.
+# Uses PyPI Trusted Publishing (no API token): on pypi.org, add a publisher for
+# owner thisismairaj, repository agenttrail, workflow release-python.yml, environment pypi.
+on:
+  push:
+    tags: ["py-v*"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: packages/sdk-python
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Tag matches the package version
+        run: |
+          version="$(grep -oP '__version__ = "\K[^"]+' src/agenttrail/__init__.py)"
+          test "py-v$version" = "${GITHUB_REF_NAME}" || { echo "tag ${GITHUB_REF_NAME} != py-v$version"; exit 1; }
+      - run: uv build
+      - run: uvx twine check --strict dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: packages/sdk-python/dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
