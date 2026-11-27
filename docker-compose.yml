@@ -1,0 +1,35 @@
+# Postgres + the collector, built from the Dockerfile in this folder.
+# Change POSTGRES_PASSWORD (and DATABASE_URL to match) before using this anywhere but your own machine.
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: agenttrail
+      POSTGRES_PASSWORD: agenttrail
+      POSTGRES_DB: agenttrail
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agenttrail -d agenttrail"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+  collector:
+    build: .
+    environment:
+      - DATABASE_URL=postgres://agenttrail:agenttrail@db:5432/agenttrail
+      - PORT=8787
+      # Passed through only when set in your shell or .env.
+      - AGENTTRAIL_PROJECT_NAME
+      - AGENTTRAIL_BOOTSTRAP_KEY
+      - AGENTTRAIL_SIGNING_KEY
+      - AGENTTRAIL_TRUST_PROXY
+    ports:
+      - "127.0.0.1:8787:8787"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  pgdata:

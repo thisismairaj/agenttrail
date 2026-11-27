@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  js:
+    name: JS tests (Node 24)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: TS SDK builds and packs only dist files
+        run: npm run pack:check -w packages/sdk
+      # apps/site/quickstart.html tells design partners to install this exact file name
+      - name: Tarball has the name the quickstart uses
+        run: |
+          npm pack ./packages/sdk/dist --pack-destination "$RUNNER_TEMP"
+          ls "$RUNNER_TEMP"/agenttrail-sdk-*.tgz
+
+  python:
+    name: Python ${{ matrix.python }}, mcp ${{ matrix.mcp }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12"]
+        mcp: ["1", "2"]
+    defaults:
+      run:
+        working-directory: packages/sdk-python
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: uv venv .venv
+      - run: uv pip install -e ".[dev]" "mcp>=${{ matrix.mcp }},<$(( ${{ matrix.mcp }} + 1 ))"
+      - run: uv run --no-sync python -c "import importlib.metadata as m; print('mcp', m.version('mcp'))"
+      - run: uv run --no-sync python -m pytest -q
+
+  python-package:
+    name: Python package builds and passes twine check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: packages/sdk-python
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv build
+      - run: uvx twine check --strict dist/*
+      # apps/site/quickstart.html tells design partners to install this exact file name
+      - name: Wheel has the name the quickstart uses
+        run: ls dist/agenttrail-*-py3-none-any.whl

@@ -1,0 +1,41 @@
+{
+  "name": "@agenttrail/sdk",
+  "version": "0.1.0",
+  "description": "Audit trail and analytics for MCP servers: records every tool call, redacts personal data before it leaves your server.",
+  "private": true,
+  "//": "The workspace imports src/ directly. npm run build writes the publishable package to dist/ (see docs/release.md); publish from there.",
+  "type": "module",
+  "main": "src/index.ts",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "pack:check": "node scripts/build.mjs && npm pack --dry-run ./dist"
+  },
+  "publish": {
+    "engines": {
+      "node": ">=20"
+    },
+    "repository": {
+      "type": "git",
+      "url": "git+https://github.com/thisismairaj/agenttrail.git",
+      "directory": "packages/sdk"
+    },
+    "keywords": [
+      "mcp",
+      "model-context-protocol",
+      "audit",
+      "audit-trail",
+      "ai-agents",
+      "observability"
+    ]
+  },
+  "peerDependencies": {
+    "@modelcontextprotocol/sdk": ">=1.10.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.0",
+    "@types/node": "^24.19.4",
+    "typescript": "^5.9.3",
+    "zod": "^3.25.0"
+  }
+}

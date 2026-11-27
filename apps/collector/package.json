@@ -1,0 +1,16 @@
+{
+  "name": "@agenttrail/collector",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/server.ts"
+  },
+  "dependencies": {
+    "@agenttrail/sdk": "*",
+    "@hono/node-server": "^1.19.0",
+    "hono": "^4.10.0",
+    "pg": "^8.16.0",
+    "@electric-sql/pglite": "^0.3.0"
+  }
+}

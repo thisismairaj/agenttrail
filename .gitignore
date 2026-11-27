@@ -1,0 +1,13 @@
+node_modules/
+.env
+*.log
+content/
+.claude-brain/
+.scaffold.md
+dist/
+.pgdata/
+.venv*/
+CLAUDE.md
+docs/tasks/
+changes.csv
+changes.html

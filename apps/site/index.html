@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>agenttrail: know what your AI agents did with customer data</title>
+  <meta name="description" content="An audit trail and analytics for AI agents that call tools through MCP servers. Every tool call recorded, personal data masked before it leaves, a tamper-evident log you can verify and export.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap row">
+      <a class="logo" href="./"><i></i>agenttrail</a>
+      <nav class="links"><a href="#what">What it does</a><a href="examples.html">Examples</a><a href="quickstart.html">Quickstart</a>
+        <a class="btn small" href="#partner">Become a design partner</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <p class="eyebrow">Audit trail for MCP tool calls</p>
+      <h1>Know what your AI agents did with real customer data.</h1>
+      <p class="lead">Your agents read and change real records through MCP servers. agenttrail records every tool call,
+        masks personal data inside your server, and keeps a hash-chained log that shows if any event was changed or deleted.</p>
+      <p class="cta"><a class="btn" href="#partner">Become a design partner</a>
+        <span class="note">Free while we build it with you.</span></p>
+      <p class="works">Works with any MCP server built with the official TypeScript or Python SDK, whichever client calls it:
+        Claude, Cursor, Codex or your own agent. <a href="examples.html">See it on PayPal's and Stripe's toolkits</a>.</p>
+      <figure class="shot">
+        <img src="img/session.png" width="1280" height="790" alt="One agent session in the agenttrail dashboard. A green pill says Chain intact, 222 events. User ops-sara, client claude-desktop 1.0, server payments-ops 0.4.1, 3 calls, 1 failed. A timeline: lookup_customer ok, then issue_refund failed because a refund of 900 needs a second approver, marked with the alert Refund over 500 and its arguments shown, then issue_refund ok. Each call shows its time, duration, sequence number and hash.">
+        <figcaption>A session from a demo payments-operations MCP server: who asked, each tool call in order, the alert it
+          fired, the masked arguments, and the chain check at the top.</figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap" id="what">
+      <h2>What it does</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Every tool call recorded</h3>
+          <p>Who asked (the agent client, and the end user when you pass <code>identify</code>), which tool, the arguments, the result, and how long it took.</p>
+        </article>
+        <article class="card">
+          <h3>Personal data masked before it leaves</h3>
+          <p>Passwords, tokens, keys, PINs, emails, card numbers and IBANs are masked inside your server before anything is
+            sent, and masked again by the collector.</p>
+        </article>
+        <article class="card">
+          <h3>A log you can verify and export</h3>
+          <p>Each event is hash-chained to the one before it. One call re-checks the whole chain and names the first edited
+            or missing event, the newest ones included. Export the log as JSON lines for an auditor.</p>
+        </article>
+        <article class="card">
+          <h3>Analytics on tools and sessions</h3>
+          <p>Calls, failures, median and p95 latency per tool, the top errors, and each session with the tools it used.</p>
+        </article>
+      </div>
+      <figure class="shot spaced">
+        <img src="img/overview.png" width="1280" height="595" loading="lazy" alt="agenttrail overview for the last 7 days: 61 tool calls, 9 failed (14.8%), 11 sessions, 3 users, 5 tools used, each with the change against the previous 7 days, and a chart of calls per day with failures in red.">
+        <figcaption>The overview, with the same demo data: totals against the previous period, and calls per day.</figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap" id="check">
+      <h2>Tamper-evident, and you can check it yourself</h2>
+      <p class="lead">Every event carries a hash of its own content and of the event before it. Change an event, delete one,
+        or delete the newest ones, and the collector says so. You do not have to trust us on this. Ask the collector, or
+        re-check the exported file with your own script.</p>
+      <pre class="code"><code><span class="c"># the log as recorded</span>
+curl -H <span class="s">"authorization: Bearer $KEY"</span> https://audit.your-company.com/v1/verify
+<span class="ok">{"ok":true,"checked":14,"startsAfterSeq":3,"brokenAtSeq":null,"reason":null}</span>
+
+<span class="c"># after someone changes one refund amount from 900 to 50 in the database</span>
+<span class="bad">{"ok":false,"checked":4,"startsAfterSeq":3,"brokenAtSeq":8,"reason":"event content was changed"}</span>
+
+<span class="c"># after someone deletes the newest event</span>
+<span class="bad">{"ok":false,"checked":13,"startsAfterSeq":3,"brokenAtSeq":17,"reason":"the newest events are missing"}</span></code></pre>
+      <p class="note">Real output from our own test run, on a log where retention had already removed events 1 to 3.</p>
+      <p>Someone with full database access could try to rewrite the whole chain. Two things stop that. The collector signs
+        the newest link with a key you keep outside the database, so moving it back fails the check. And
+        <code>GET /v1/head</code> gives you that newest link to keep somewhere the database admins cannot write:</p>
+      <pre class="code"><code>{"seq":17,"hash":"43ee031fbc0758d6254233ffd8f2e31d24dad33e3a7895e2ec6da23212db83ef"}</code></pre>
+      <p><code>GET /v1/export</code> gives every kept event as a JSON line with its hash and the previous hash. After
+        retention, the first line names the link the file starts from. An auditor can re-check it without our software:</p>
+      <pre class="code"><code><span class="k">import</span> hashlib, json, sys
+FIELDS = (<span class="s">"seq"</span>, <span class="s">"id"</span>, <span class="s">"ts"</span>, <span class="s">"session_id"</span>, <span class="s">"user_id"</span>, <span class="s">"client_name"</span>, <span class="s">"client_version"</span>,
+          <span class="s">"server_name"</span>, <span class="s">"server_version"</span>, <span class="s">"tool"</span>, <span class="s">"args"</span>, <span class="s">"status"</span>, <span class="s">"error"</span>, <span class="s">"duration_ms"</span>)
+lines = [json.loads(l) <span class="k">for</span> l <span class="k">in</span> open(sys.argv[1], encoding=<span class="s">"utf-8"</span>) <span class="k">if</span> l.strip()]
+seq, prev = 0, <span class="s">"0"</span> * 64
+<span class="k">if</span> lines <span class="k">and</span> <span class="s">"checkpoint"</span> <span class="k">in</span> lines[0]:
+    cp = lines.pop(0)[<span class="s">"checkpoint"</span>]
+    seq, prev = cp[<span class="s">"seq"</span>], cp[<span class="s">"hash"</span>]
+<span class="k">for</span> e <span class="k">in</span> lines:
+    canon = json.dumps({k: e[k] <span class="k">for</span> k <span class="k">in</span> FIELDS}, sort_keys=True, separators=(<span class="s">","</span>, <span class="s">":"</span>), ensure_ascii=False)
+    h = hashlib.sha256(<span class="s">f"{prev}\n{canon}"</span>.encode()).hexdigest()
+    <span class="k">if</span> e[<span class="s">"seq"</span>] != seq + 1 <span class="k">or</span> e[<span class="s">"prev_hash"</span>] != prev <span class="k">or</span> e[<span class="s">"hash"</span>] != h:
+        sys.exit(<span class="s">f"broken at seq {seq + 1}"</span>)
+    seq, prev = e[<span class="s">"seq"</span>], h
+print(<span class="s">f"intact up to seq {seq}, hash {prev}"</span>)</code></pre>
+      <pre class="code"><code><span class="c">$ python recheck.py agenttrail-export.jsonl</span>
+<span class="ok">intact up to seq 17, hash 43ee031fbc0758d6254233ffd8f2e31d24dad33e3a7895e2ec6da23212db83ef</span></code></pre>
+      <p class="note">The last line matches the head we kept, so nothing after it was cut either.</p>
+    </section>
+
+    <section class="wrap split">
+      <div>
+        <h2>Who it is for</h2>
+        <ul class="plain">
+          <li><strong>Fintech and finance-ops teams</strong> letting agents look up customers, issue refunds or freeze cards.</li>
+          <li><strong>Teams that get asked</strong> "what did the agent do, for whom, and can you prove it?" by an auditor, a
+            regulator or a customer.</li>
+          <li><strong>Teams that must keep data in their own region.</strong> The collector is one Node service and Postgres.
+            Run it in your own cloud account.</li>
+        </ul>
+      </div>
+      <figure class="shot">
+        <img src="img/audit.png" width="1280" height="365" loading="lazy" alt="agenttrail audit log: a green banner says Chain intact, all 222 events match their hashes. Below it the chain head: newest event #222 with its full hash, a Copy seq and hash button, and a note to keep it somewhere the database admins cannot write.">
+        <figcaption>The audit log: the chain check, and the newest link with a copy button so you can keep it elsewhere.</figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap" id="start">
+      <h2>Four lines in your MCP server, TypeScript or Python</h2>
+      <pre class="code"><code><span class="k">import</span> { instrument } <span class="k">from</span> <span class="s">"@agenttrail/sdk"</span>;
+
+<span class="k">const</span> server = <span class="k">new</span> McpServer({ name: <span class="s">"payments-ops"</span>, version: <span class="s">"1.0.0"</span> });
+instrument(server, { apiKey: process.env.AGENTTRAIL_KEY!, endpoint: <span class="s">"https://audit.your-company.com"</span> });
+<span class="c">// register your tools as usual</span></code></pre>
+      <pre class="code"><code><span class="k">from</span> agenttrail <span class="k">import</span> instrument
+
+server = MCPServer(<span class="s">"payments-ops"</span>, version=<span class="s">"1.0.0"</span>)
+instrument(server, api_key=os.environ[<span class="s">"AGENTTRAIL_KEY"</span>], endpoint=<span class="s">"https://audit.your-company.com"</span>)
+<span class="c"># register your tools as usual</span></code></pre>
+      <p class="note">If the collector is down, your tools keep working. Neither SDK ever throws into your server.
+        <a href="quickstart.html">Read the quickstart</a>: install, Claude Desktop, Cursor and Codex setup, and a first check.</p>
+    </section>
+
+    <section class="wrap partner" id="partner">
+      <div>
+        <h2>Become a design partner</h2>
+        <p>We are looking for a few teams that already let agents touch real records. You get the product free, a direct line
+          to the people building it, and a say in what comes next. We ask for a short call every week and honest feedback.</p>
+      </div>
+      <form id="signup" class="form" novalidate>
+        <label>Name <input name="name" autocomplete="name" required maxlength="120"></label>
+        <label>Work email <input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+        <label>Company <input name="company" autocomplete="organization" required maxlength="160"></label>
+        <label>What do your agents do today?
+          <textarea name="agents" rows="4" required maxlength="2000" placeholder="For example: a support copilot that looks up customers and issues refunds through our MCP server."></textarea></label>
+        <label class="hp" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>
+        <button class="btn" type="submit">Send</button>
+        <p class="msg" role="status" aria-live="polite"></p>
+        <p class="fine">We use these details only to contact you about the design partner program.
+          <a href="privacy.html">Privacy</a>.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>agenttrail. Built for teams who need to answer for what their agents did.</p>
+    <p><a href="examples.html">Examples</a> · <a href="quickstart.html">Quickstart</a> · <a href="privacy.html">Privacy</a></p>
+  </footer>
+
+  <script>
+    // The only place the sign-up endpoint is set. Replace it with the deployed Worker URL.
+    const SIGNUP_URL = "/api/signup";
+
+    const form = document.getElementById("signup");
+    const msg = form.querySelector(".msg");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        msg.textContent = "Please fill in every field with a valid work email.";
+        msg.className = "msg bad";
+        return;
+      }
+      const button = form.querySelector("button");
+      button.disabled = true;
+      msg.textContent = "Sending...";
+      msg.className = "msg";
+      try {
+        const res = await fetch(SIGNUP_URL, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          msg.textContent = data.error || "Something went wrong. Please try again.";
+          msg.className = "msg bad";
+          return;
+        }
+        form.reset();
+        msg.textContent = "Thanks. We will be in touch within a few days.";
+        msg.className = "msg ok";
+      } catch (err) {
+        msg.textContent = "We could not send that right now. Please try again later.";
+        msg.className = "msg bad";
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

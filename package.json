@@ -1,0 +1,20 @@
+{
+  "name": "agenttrail",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "test": "vitest run",
+    "dev": "tsx watch apps/collector/src/server.ts",
+    "demo": "tsx examples/demo.ts"
+  },
+  "dependencies": {
+    "@agenttrail/sdk": "*",
+    "@modelcontextprotocol/sdk": "^1.32.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.0",
+    "vitest": "^2.1.0"
+  }
+}

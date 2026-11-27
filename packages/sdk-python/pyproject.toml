@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+# The published name. Renaming the package is this line plus "name" in packages/sdk/package.json (docs/release.md).
+name = "agenttrail"
+dynamic = ["version"]
+description = "Audit trail and analytics for MCP servers: records every tool call, redacts personal data before it leaves your server."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Muhammad Mairaj" }]
+keywords = ["mcp", "model-context-protocol", "audit", "audit-trail", "ai-agents", "observability"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: System :: Logging",
+  "Typing :: Typed",
+]
+dependencies = ["mcp>=1.9"]
+
+[project.urls]
+Source = "https://github.com/thisismairaj/agenttrail"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "anyio>=4"]
+
+[tool.hatch.version]
+path = "src/agenttrail/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agenttrail"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src/agenttrail", "/tests", "/README.md", "/LICENSE", "/pyproject.toml"]
+exclude = ["**/__pycache__"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

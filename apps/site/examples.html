@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Examples: agenttrail on real MCP servers</title>
+  <meta name="description" content="agenttrail on real MCP servers: PayPal's and Stripe's official agent toolkits, and your own payments server. The code we ran and what the audit log recorded.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap row">
+      <a class="logo" href="./"><i></i>agenttrail</a>
+      <nav class="links"><a href="./#what">What it does</a><a href="examples.html">Examples</a><a href="quickstart.html">Quickstart</a>
+        <a class="btn small" href="./#partner">Become a design partner</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap doc qs">
+    <p class="eyebrow">Examples</p>
+    <h1>agenttrail on real MCP servers</h1>
+    <p class="lead">agenttrail goes inside an MCP server built with the official TypeScript or Python SDK. That covers the
+      servers you write yourself, and the official agent toolkits that payment companies publish as packages. Below is the
+      code we ran and what the audit log recorded.</p>
+    <ol class="toc">
+      <li><a href="#paypal">PayPal Agent Toolkit</a> (ran it)</li>
+      <li><a href="#stripe">Stripe Agent Toolkit</a> (wraps; needs your Stripe key to run)</li>
+      <li><a href="#own">Your own payments server</a> (TypeScript or Python)</li>
+      <li><a href="#not-yet">What it does not cover yet</a></li>
+    </ol>
+
+    <h2 id="paypal">1. PayPal Agent Toolkit</h2>
+    <p>PayPal's official package <code>@paypal/agent-toolkit</code> has an MCP server class, <code>PayPalAgentToolkit</code>,
+      built on the official TypeScript SDK. You choose which PayPal actions it exposes. We tested version 1.11.0.</p>
+    <pre class="code"><code><span class="k">import</span> { PayPalAgentToolkit } <span class="k">from</span> <span class="s">"@paypal/agent-toolkit/mcp"</span>;
+<span class="k">import</span> { StdioServerTransport } <span class="k">from</span> <span class="s">"@modelcontextprotocol/sdk/server/stdio.js"</span>;
+<span class="k">import</span> { instrument } <span class="k">from</span> <span class="s">"@agenttrail/sdk"</span>;
+
+<span class="k">const</span> server = <span class="k">new</span> PayPalAgentToolkit({
+  accessToken: process.env.PAYPAL_ACCESS_TOKEN!,
+  configuration: { actions: { invoices: { create: <span class="k">true</span>, list: <span class="k">true</span> } }, context: { sandbox: <span class="k">true</span> } },
+});
+instrument(server, { apiKey: process.env.AGENTTRAIL_KEY!, endpoint: process.env.AGENTTRAIL_ENDPOINT! });
+<span class="k">await</span> server.connect(<span class="k">new</span> StdioServerTransport());</code></pre>
+    <p>We connected a test MCP client and called <code>list_invoices</code>, then <code>create_invoice</code> for a
+      customer's email address. This is the event agenttrail stored for the invoice, as it appears in the export:</p>
+    <pre class="code"><code>{
+  <span class="s">"seq"</span>: 6,
+  <span class="s">"client_name"</span>: <span class="s">"example-client"</span>,
+  <span class="s">"server_name"</span>: <span class="s">"PayPal"</span>, <span class="s">"server_version"</span>: <span class="s">"1.11.0"</span>,
+  <span class="s">"tool"</span>: <span class="s">"create_invoice"</span>,
+  <span class="s">"args"</span>: {
+    <span class="s">"currency_code"</span>: <span class="s">"USD"</span>,
+    <span class="s">"items"</span>: [{ <span class="s">"name"</span>: <span class="s">"Consulting"</span>, <span class="s">"quantity"</span>: <span class="s">"1"</span>, <span class="s">"unit_amount"</span>: { <span class="s">"value"</span>: <span class="s">"250.00"</span>, <span class="s">"currency_code"</span>: <span class="s">"USD"</span> } }],
+    <span class="s">"primary_recipients"</span>: [{ <span class="s">"billing_info"</span>: { <span class="s">"email_address"</span>: <span class="ok">"[email]"</span> } }]
+  },
+  <span class="s">"status"</span>: <span class="s">"ok"</span>,
+  <span class="s">"duration_ms"</span>: 371,
+  <span class="s">"prev_hash"</span>: <span class="s">"26b36a0c37e7..."</span>,
+  <span class="s">"hash"</span>: <span class="s">"02578b8e7e93..."</span>
+}</code></pre>
+    <p>The customer's email never left the server: it was masked before the event was sent. Verify reported the chain
+      intact: 6 events from three test runs of two calls each.</p>
+    <p class="note">One thing we learned. We ran this with a made-up PayPal token, so PayPal answered both calls with a 401.
+      The toolkit passes that back as a normal result rather than an MCP error, so the events say <code>"ok"</code>.
+      agenttrail records the status the server reports. To see the API failure itself, the toolkit would have to mark the
+      result as an error.</p>
+
+    <h2 id="stripe">2. Stripe Agent Toolkit</h2>
+    <p>Stripe's official package <code>@stripe/agent-toolkit</code> has <code>StripeAgentToolkit</code>, also an MCP server
+      built on the official TypeScript SDK. It registers Stripe's tools when you call <code>initialize()</code>, and runs
+      each call through Stripe's own MCP service. agenttrail catches tools registered after <code>instrument()</code>, so the
+      order does not matter. We tested version 0.9.1.</p>
+    <pre class="code"><code><span class="k">import</span> { StripeAgentToolkit } <span class="k">from</span> <span class="s">"@stripe/agent-toolkit/modelcontextprotocol"</span>;
+<span class="k">import</span> { StdioServerTransport } <span class="k">from</span> <span class="s">"@modelcontextprotocol/sdk/server/stdio.js"</span>;
+<span class="k">import</span> { instrument } <span class="k">from</span> <span class="s">"@agenttrail/sdk"</span>;
+
+<span class="k">const</span> server = <span class="k">new</span> StripeAgentToolkit({ secretKey: process.env.STRIPE_SECRET_KEY!, configuration: {} });
+instrument(server, { apiKey: process.env.AGENTTRAIL_KEY!, endpoint: process.env.AGENTTRAIL_ENDPOINT! });
+<span class="k">await</span> server.initialize();
+<span class="k">await</span> server.connect(<span class="k">new</span> StdioServerTransport());</code></pre>
+    <p class="note">We checked that <code>instrument()</code> accepts this server. We have not run Stripe calls through it:
+      <code>initialize()</code> needs a real Stripe key. Stripe recommends a restricted key (<code>rk_...</code>) over a
+      secret key.</p>
+
+    <h2 id="own">3. Your own payments server</h2>
+    <p>This is the case agenttrail is built for: your team writes an MCP server over your own systems, and agents use it to
+      look up customers, issue refunds or freeze cards. The screenshot below is from such a server, our demo
+      <code>payments-ops</code>, with an alert rule on refunds above 500.</p>
+    <figure class="shot">
+      <img src="img/session.png" width="1280" height="790" loading="lazy" alt="A session in the agenttrail dashboard: lookup_customer ok, issue_refund of 900 failed and flagged by the alert Refund over 500, then issue_refund ok.">
+      <figcaption>One session of the demo payments server: each call in order, the alert, and the masked arguments.</figcaption>
+    </figure>
+    <p>The same four lines work in Python with the official <code>mcp</code> package. The <a href="quickstart.html">quickstart</a>
+      has both, plus Claude Desktop, Cursor and Codex setup.</p>
+
+    <h2 id="not-yet">4. What it does not cover yet</h2>
+    <ul>
+      <li><strong>Hosted MCP servers you only connect to,</strong> such as a vendor's remote MCP address. There is no server
+        code of yours to add <code>instrument()</code> to.</li>
+      <li><strong>Servers in other languages</strong> (Go, Java, C#, Rust) or built without an official SDK.</li>
+      <li><strong>Agents that call APIs directly</strong> instead of through MCP.</li>
+    </ul>
+    <p class="aside">Running an MCP server we have not listed? <a href="./#partner">Tell us what your agents do</a> and we will
+      try it with you.</p>
+  </main>
+
+  <footer class="wrap foot">
+    <p>agenttrail. Built for teams who need to answer for what their agents did.</p>
+    <p><a href="examples.html">Examples</a> · <a href="quickstart.html">Quickstart</a> · <a href="privacy.html">Privacy</a></p>
+  </footer>
+</body>
+</html>
