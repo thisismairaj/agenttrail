@@ -4,7 +4,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { z } from "zod";
-import { instrument } from "mcpledger";
+import { instrument } from "@mcpledger/sdk";
 
 const key = process.env.MCPLEDGER_KEY;
 if (!key) throw new Error("set MCPLEDGER_KEY to the project's API key");

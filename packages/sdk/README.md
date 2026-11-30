@@ -4,12 +4,12 @@ Records every tool call on a TypeScript MCP server (`McpServer` or the low-level
 `@modelcontextprotocol/sdk`) and sends it to an mcpledger collector, with personal data masked first.
 
 ```sh
-npm install mcpledger
+npm install @mcpledger/sdk
 ```
 
 ```ts
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { instrument } from "mcpledger";
+import { instrument } from "@mcpledger/sdk";
 
 const server = new McpServer({ name: "payments-ops", version: "1.0.0" });
 instrument(server, {

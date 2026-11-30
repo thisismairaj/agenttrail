@@ -15,7 +15,7 @@ An audit trail and analytics for what AI agents do through your MCP server.
 
 ```ts
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { instrument } from "mcpledger";
+import { instrument } from "@mcpledger/sdk";
 
 const server = new McpServer({ name: "payments-ops", version: "1.0.0" });
 instrument(server, {

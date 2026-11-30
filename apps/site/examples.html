@@ -34,7 +34,7 @@
       built on the official TypeScript SDK. You choose which PayPal actions it exposes. We tested version 1.11.0.</p>
     <pre class="code"><code><span class="k">import</span> { PayPalAgentToolkit } <span class="k">from</span> <span class="s">"@paypal/agent-toolkit/mcp"</span>;
 <span class="k">import</span> { StdioServerTransport } <span class="k">from</span> <span class="s">"@modelcontextprotocol/sdk/server/stdio.js"</span>;
-<span class="k">import</span> { instrument } <span class="k">from</span> <span class="s">"mcpledger"</span>;
+<span class="k">import</span> { instrument } <span class="k">from</span> <span class="s">"@mcpledger/sdk"</span>;
 
 <span class="k">const</span> server = <span class="k">new</span> PayPalAgentToolkit({
   accessToken: process.env.PAYPAL_ACCESS_TOKEN!,
@@ -73,7 +73,7 @@ instrument(server, { apiKey: process.env.MCPLEDGER_KEY!, endpoint: process.env.M
       order does not matter. We tested version 0.9.1.</p>
     <pre class="code"><code><span class="k">import</span> { StripeAgentToolkit } <span class="k">from</span> <span class="s">"@stripe/agent-toolkit/modelcontextprotocol"</span>;
 <span class="k">import</span> { StdioServerTransport } <span class="k">from</span> <span class="s">"@modelcontextprotocol/sdk/server/stdio.js"</span>;
-<span class="k">import</span> { instrument } <span class="k">from</span> <span class="s">"mcpledger"</span>;
+<span class="k">import</span> { instrument } <span class="k">from</span> <span class="s">"@mcpledger/sdk"</span>;
 
 <span class="k">const</span> server = <span class="k">new</span> StripeAgentToolkit({ secretKey: process.env.STRIPE_SECRET_KEY!, configuration: {} });
 instrument(server, { apiKey: process.env.MCPLEDGER_KEY!, endpoint: process.env.MCPLEDGER_ENDPOINT! });

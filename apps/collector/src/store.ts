@@ -1,5 +1,5 @@
 import { createHash, createHmac, randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
-import { redact, redactString } from "mcpledger";
+import { redact, redactString } from "@mcpledger/sdk";
 import type { Db } from "./db.js";
 import { GENESIS, linkHash, verifyChain, type VerifyResult } from "./chain.js";
 

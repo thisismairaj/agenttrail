@@ -25,7 +25,7 @@ For a real deployment (Docker, Postgres, HTTPS) see [deploy.md](deploy.md). Keep
 ```sh
 mkdir payments-ops && cd payments-ops
 npm init -y && npm pkg set type=module
-npm install mcpledger @modelcontextprotocol/sdk zod tsx
+npm install @mcpledger/sdk @modelcontextprotocol/sdk zod tsx
 ```
 
 `server.ts`:
@@ -34,7 +34,7 @@ npm install mcpledger @modelcontextprotocol/sdk zod tsx
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
-import { instrument } from "mcpledger";
+import { instrument } from "@mcpledger/sdk";
 
 const server = new McpServer({ name: "payments-ops", version: "1.0.0" });
 instrument(server, {

@@ -1,5 +1,5 @@
 {
-  "name": "mcpledger",
+  "name": "@mcpledger/sdk",
   "version": "0.1.0",
   "description": "Audit trail and analytics for MCP servers: records every tool call, redacts personal data before it leaves your server.",
   "private": true,

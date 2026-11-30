@@ -121,7 +121,7 @@ print(<span class="s">f"intact up to seq {seq}, hash {prev}"</span>)</code></pre
 
     <section class="wrap" id="start">
       <h2>Four lines in your MCP server, TypeScript or Python</h2>
-      <pre class="code"><code><span class="k">import</span> { instrument } <span class="k">from</span> <span class="s">"mcpledger"</span>;
+      <pre class="code"><code><span class="k">import</span> { instrument } <span class="k">from</span> <span class="s">"@mcpledger/sdk"</span>;
 
 <span class="k">const</span> server = <span class="k">new</span> McpServer({ name: <span class="s">"payments-ops"</span>, version: <span class="s">"1.0.0"</span> });
 instrument(server, { apiKey: process.env.MCPLEDGER_KEY!, endpoint: <span class="s">"https://audit.your-company.com"</span> });
