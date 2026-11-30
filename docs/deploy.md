@@ -1,4 +1,4 @@
-# Deploying the agenttrail collector
+# Deploying the mcpledger collector
 
 The collector is one Node service and a Postgres database. Run both in your own cloud account and region; nothing is
 sent anywhere else.
@@ -6,7 +6,7 @@ sent anywhere else.
 ## 1. Build the image
 
 ```sh
-docker build -t agenttrail-collector .
+docker build -t mcpledger-collector .
 ```
 
 The image compiles the collector into one file in a build stage, then runs it on `node:24-slim` with production
@@ -15,11 +15,11 @@ dependencies only, as the unprivileged `node` user. It listens on port 8787 and 
 ## 2. Run it with Postgres (Docker Compose)
 
 ```sh
-export AGENTTRAIL_BOOTSTRAP_KEY="at_$(openssl rand -hex 24)"   # keep this in your secret store
-export AGENTTRAIL_SIGNING_KEY="$(openssl rand -hex 32)"         # and this one, never in the database
-export AGENTTRAIL_TRUST_PROXY=1                                 # only when Caddy (step 4) sits in front
+export MCPLEDGER_BOOTSTRAP_KEY="at_$(openssl rand -hex 24)"   # keep this in your secret store
+export MCPLEDGER_SIGNING_KEY="$(openssl rand -hex 32)"         # and this one, never in the database
+export MCPLEDGER_TRUST_PROXY=1                                 # only when Caddy (step 4) sits in front
 docker compose up -d --build
-docker compose logs collector                                   # "agenttrail collector on ..."
+docker compose logs collector                                   # "mcpledger collector on ..."
 curl http://127.0.0.1:8787/health                               # {"ok":true}
 ```
 
@@ -33,12 +33,12 @@ and drop the `db` service.
 To run the image on its own against an existing database:
 
 ```sh
-docker run -d --name agenttrail -p 127.0.0.1:8787:8787 \
-  -e DATABASE_URL="postgres://user:password@db-host:5432/agenttrail" \
-  -e AGENTTRAIL_BOOTSTRAP_KEY="$AGENTTRAIL_BOOTSTRAP_KEY" \
-  -e AGENTTRAIL_SIGNING_KEY="$AGENTTRAIL_SIGNING_KEY" \
-  -e AGENTTRAIL_TRUST_PROXY=1 \
-  agenttrail-collector
+docker run -d --name mcpledger -p 127.0.0.1:8787:8787 \
+  -e DATABASE_URL="postgres://user:password@db-host:5432/mcpledger" \
+  -e MCPLEDGER_BOOTSTRAP_KEY="$MCPLEDGER_BOOTSTRAP_KEY" \
+  -e MCPLEDGER_SIGNING_KEY="$MCPLEDGER_SIGNING_KEY" \
+  -e MCPLEDGER_TRUST_PROXY=1 \
+  mcpledger-collector
 ```
 
 The tables are created on start. Starting again is safe: existing tables and data are kept.
@@ -49,13 +49,13 @@ The tables are created on start. Starting again is safe: existing tables and dat
 | --- | --- | --- |
 | `DATABASE_URL` | (none) | Postgres connection string. Without it the collector uses an embedded Postgres (PGlite) on disk, which is fine for a trial, not for production. |
 | `PORT` | `8787` | Port the collector listens on inside the container. |
-| `AGENTTRAIL_BOOTSTRAP_KEY` | (none) | API key for the project created on the very first start. If unset, a key is generated and printed once in the logs. Ignored once a project exists (a warning is logged if it does not match). |
-| `AGENTTRAIL_SIGNING_KEY` | (none) | Signs the chain head (the newest event's seq and hash) and the checkpoints retention leaves behind. With it, someone who can write to the database cannot delete the newest events and move the head back, or fake a checkpoint, without `/v1/verify` saying so. Keep it outside the database (a secret store). Without it the collector logs a warning and nothing is signed. See "Turning the signing key on later" below. |
-| `AGENTTRAIL_TRUST_PROXY` | (off) | Set to `1` when the collector runs behind your own TLS proxy (step 4). The collector then trusts `X-Forwarded-Proto`, so the dashboard login cookie is marked `Secure`. Leave it off when clients can reach the collector directly, or they could fake the header. |
-| `AGENTTRAIL_PROJECT_NAME` | `My MCP server` | Name of the project created on the first start. |
+| `MCPLEDGER_BOOTSTRAP_KEY` | (none) | API key for the project created on the very first start. If unset, a key is generated and printed once in the logs. Ignored once a project exists (a warning is logged if it does not match). |
+| `MCPLEDGER_SIGNING_KEY` | (none) | Signs the chain head (the newest event's seq and hash) and the checkpoints retention leaves behind. With it, someone who can write to the database cannot delete the newest events and move the head back, or fake a checkpoint, without `/v1/verify` saying so. Keep it outside the database (a secret store). Without it the collector logs a warning and nothing is signed. See "Turning the signing key on later" below. |
+| `MCPLEDGER_TRUST_PROXY` | (off) | Set to `1` when the collector runs behind your own TLS proxy (step 4). The collector then trusts `X-Forwarded-Proto`, so the dashboard login cookie is marked `Secure`. Leave it off when clients can reach the collector directly, or they could fake the header. |
+| `MCPLEDGER_PROJECT_NAME` | `My MCP server` | Name of the project created on the first start. |
 | `PGLITE_DIR` | `/data/pgdata` in the image | Where the embedded Postgres keeps its files when `DATABASE_URL` is not set. Mount a volume at `/data` to keep them. |
 
-An empty `AGENTTRAIL_BOOTSTRAP_KEY` counts as unset. Compose passes each of these through only when it is set in
+An empty `MCPLEDGER_BOOTSTRAP_KEY` counts as unset. Compose passes each of these through only when it is set in
 your shell or `.env`.
 
 **Turning the signing key on later.** The chain head of an existing project was stored unsigned, so the first
@@ -68,14 +68,14 @@ unverifiable, so pick the key once and keep it.
 Trial without Postgres (one container, data in a volume):
 
 ```sh
-docker run -d --name agenttrail -p 127.0.0.1:8787:8787 -v agenttrail-data:/data agenttrail-collector
-docker logs agenttrail    # shows the generated API key once
+docker run -d --name mcpledger -p 127.0.0.1:8787:8787 -v mcpledger-data:/data mcpledger-collector
+docker logs mcpledger    # shows the generated API key once
 ```
 
 ## 4. Put it behind HTTPS
 
 The SDK sends the API key on every request, and the dashboard login sets a session cookie. Always expose the
-collector through a TLS proxy, never on plain HTTP, and set `AGENTTRAIL_TRUST_PROXY=1` so the cookie is marked
+collector through a TLS proxy, never on plain HTTP, and set `MCPLEDGER_TRUST_PROXY=1` so the cookie is marked
 `Secure`. Caddy also redirects plain HTTP to HTTPS on its own.
 
 Caddy gets and renews a certificate by itself. With the collector on the same host:
@@ -107,14 +107,14 @@ The audit log is the product, so back up Postgres like any system of record.
 - **Postgres from the Compose file:** take a dump on a schedule and copy it off the host.
 
   ```sh
-  docker compose exec -T db pg_dump -U agenttrail -Fc agenttrail > agenttrail-$(date +%F).dump
+  docker compose exec -T db pg_dump -U mcpledger -Fc mcpledger > mcpledger-$(date +%F).dump
   ```
 
   Restore with the collector stopped, so nothing writes during the restore:
 
   ```sh
   docker compose stop collector
-  docker compose exec -T db pg_restore -U agenttrail -d agenttrail --clean --if-exists < agenttrail-2026-01-31.dump
+  docker compose exec -T db pg_restore -U mcpledger -d mcpledger --clean --if-exists < mcpledger-2026-01-31.dump
   docker compose start collector
   ```
 
@@ -145,7 +145,7 @@ Run it from a checkout of this repository (`npm ci` once), pointed at the same d
 `DATABASE_URL`, or with `PGLITE_DIR` for the embedded Postgres. It is not in the image yet.
 
 ```sh
-export DATABASE_URL="postgres://user:password@db-host:5432/agenttrail"
+export DATABASE_URL="postgres://user:password@db-host:5432/mcpledger"
 npx tsx apps/collector/src/admin.ts project create "Payments ops"        # prints the new project's API key once
 npx tsx apps/collector/src/admin.ts project list                         # id, name, created, events, last event, retention
 npx tsx apps/collector/src/admin.ts key rotate <projectId>               # prints a new key once

@@ -1,6 +1,6 @@
 import re
 
-from agenttrail import redact, redact_string
+from mcpledger import redact, redact_string
 
 
 def test_masks_secret_keys_emails_cards_and_ibans_keeps_the_rest():
@@ -44,7 +44,7 @@ def test_redact_string():
 
 
 def test_secret_values_are_found_for_masking_error_text():
-    from agenttrail.redact import mask_values, secret_values
+    from mcpledger.redact import mask_values, secret_values
 
     values = secret_values({"pin": "98x7-secret", "nested": [{"apiKey": 12345}], "name": "ali"}, ["name"])
     assert sorted(values) == ["12345", "98x7-secret", "ali"]

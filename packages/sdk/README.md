@@ -1,19 +1,19 @@
-# @agenttrail/sdk
+# mcpledger
 
 Records every tool call on a TypeScript MCP server (`McpServer` or the low-level `Server` from
-`@modelcontextprotocol/sdk`) and sends it to an agenttrail collector, with personal data masked first.
+`@modelcontextprotocol/sdk`) and sends it to an mcpledger collector, with personal data masked first.
 
 ```sh
-npm install @agenttrail/sdk
+npm install mcpledger
 ```
 
 ```ts
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { instrument } from "@agenttrail/sdk";
+import { instrument } from "mcpledger";
 
 const server = new McpServer({ name: "payments-ops", version: "1.0.0" });
 instrument(server, {
-  apiKey: process.env.AGENTTRAIL_KEY!,
+  apiKey: process.env.MCPLEDGER_KEY!,
   endpoint: "https://your-collector.example.com",
   identify: (extra) => extra.authInfo?.clientId, // optional: the end user behind the session
 });

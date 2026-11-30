@@ -34,13 +34,13 @@ export interface Trail {
   readonly dropped: number;
 }
 
-const WRAPPED = Symbol.for("agenttrail.wrapped");
+const WRAPPED = Symbol.for("mcpledger.wrapped");
 
 function lowLevel(server: any): ProtocolLike {
   // McpServer keeps the protocol object in .server; a low-level Server is the protocol object itself
   const p = server?._requestHandlers instanceof Map ? server : server?.server;
   if (!(p?._requestHandlers instanceof Map)) {
-    throw new Error("agenttrail: pass an McpServer or Server from @modelcontextprotocol/sdk");
+    throw new Error("mcpledger: pass an McpServer or Server from @modelcontextprotocol/sdk");
   }
   return p as ProtocolLike;
 }

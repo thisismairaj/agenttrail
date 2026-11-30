@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>agenttrail: know what your AI agents did with customer data</title>
+  <title>mcpledger: know what your AI agents did with customer data</title>
   <meta name="description" content="An audit trail and analytics for AI agents that call tools through MCP servers. Every tool call recorded, personal data masked before it leaves, a tamper-evident log you can verify and export.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="top">
     <div class="wrap row">
-      <a class="logo" href="./"><i></i>agenttrail</a>
+      <a class="logo" href="./"><i></i>mcpledger</a>
       <nav class="links"><a href="#what">What it does</a><a href="examples.html">Examples</a><a href="quickstart.html">Quickstart</a>
         <a class="btn small" href="#partner">Become a design partner</a></nav>
     </div>
@@ -20,14 +20,14 @@
     <section class="hero wrap">
       <p class="eyebrow">Audit trail for MCP tool calls</p>
       <h1>Know what your AI agents did with real customer data.</h1>
-      <p class="lead">Your agents read and change real records through MCP servers. agenttrail records every tool call,
+      <p class="lead">Your agents read and change real records through MCP servers. mcpledger records every tool call,
         masks personal data inside your server, and keeps a hash-chained log that shows if any event was changed or deleted.</p>
       <p class="cta"><a class="btn" href="#partner">Become a design partner</a>
         <span class="note">Free while we build it with you.</span></p>
       <p class="works">Works with any MCP server built with the official TypeScript or Python SDK, whichever client calls it:
         Claude, Cursor, Codex or your own agent. <a href="examples.html">See it on PayPal's and Stripe's toolkits</a>.</p>
       <figure class="shot">
-        <img src="img/session.png" width="1280" height="790" alt="One agent session in the agenttrail dashboard. A green pill says Chain intact, 222 events. User ops-sara, client claude-desktop 1.0, server payments-ops 0.4.1, 3 calls, 1 failed. A timeline: lookup_customer ok, then issue_refund failed because a refund of 900 needs a second approver, marked with the alert Refund over 500 and its arguments shown, then issue_refund ok. Each call shows its time, duration, sequence number and hash.">
+        <img src="img/session.png" width="1280" height="790" alt="One agent session in the mcpledger dashboard. A green pill says Chain intact, 222 events. User ops-sara, client claude-desktop 1.0, server payments-ops 0.4.1, 3 calls, 1 failed. A timeline: lookup_customer ok, then issue_refund failed because a refund of 900 needs a second approver, marked with the alert Refund over 500 and its arguments shown, then issue_refund ok. Each call shows its time, duration, sequence number and hash.">
         <figcaption>A session from a demo payments-operations MCP server: who asked, each tool call in order, the alert it
           fired, the masked arguments, and the chain check at the top.</figcaption>
       </figure>
@@ -56,7 +56,7 @@
         </article>
       </div>
       <figure class="shot spaced">
-        <img src="img/overview.png" width="1280" height="595" loading="lazy" alt="agenttrail overview for the last 7 days: 61 tool calls, 9 failed (14.8%), 11 sessions, 3 users, 5 tools used, each with the change against the previous 7 days, and a chart of calls per day with failures in red.">
+        <img src="img/overview.png" width="1280" height="595" loading="lazy" alt="mcpledger overview for the last 7 days: 61 tool calls, 9 failed (14.8%), 11 sessions, 3 users, 5 tools used, each with the change against the previous 7 days, and a chart of calls per day with failures in red.">
         <figcaption>The overview, with the same demo data: totals against the previous period, and calls per day.</figcaption>
       </figure>
     </section>
@@ -97,7 +97,7 @@ seq, prev = 0, <span class="s">"0"</span> * 64
         sys.exit(<span class="s">f"broken at seq {seq + 1}"</span>)
     seq, prev = e[<span class="s">"seq"</span>], h
 print(<span class="s">f"intact up to seq {seq}, hash {prev}"</span>)</code></pre>
-      <pre class="code"><code><span class="c">$ python recheck.py agenttrail-export.jsonl</span>
+      <pre class="code"><code><span class="c">$ python recheck.py mcpledger-export.jsonl</span>
 <span class="ok">intact up to seq 17, hash 43ee031fbc0758d6254233ffd8f2e31d24dad33e3a7895e2ec6da23212db83ef</span></code></pre>
       <p class="note">The last line matches the head we kept, so nothing after it was cut either.</p>
     </section>
@@ -114,22 +114,22 @@ print(<span class="s">f"intact up to seq {seq}, hash {prev}"</span>)</code></pre
         </ul>
       </div>
       <figure class="shot">
-        <img src="img/audit.png" width="1280" height="365" loading="lazy" alt="agenttrail audit log: a green banner says Chain intact, all 222 events match their hashes. Below it the chain head: newest event #222 with its full hash, a Copy seq and hash button, and a note to keep it somewhere the database admins cannot write.">
+        <img src="img/audit.png" width="1280" height="365" loading="lazy" alt="mcpledger audit log: a green banner says Chain intact, all 222 events match their hashes. Below it the chain head: newest event #222 with its full hash, a Copy seq and hash button, and a note to keep it somewhere the database admins cannot write.">
         <figcaption>The audit log: the chain check, and the newest link with a copy button so you can keep it elsewhere.</figcaption>
       </figure>
     </section>
 
     <section class="wrap" id="start">
       <h2>Four lines in your MCP server, TypeScript or Python</h2>
-      <pre class="code"><code><span class="k">import</span> { instrument } <span class="k">from</span> <span class="s">"@agenttrail/sdk"</span>;
+      <pre class="code"><code><span class="k">import</span> { instrument } <span class="k">from</span> <span class="s">"mcpledger"</span>;
 
 <span class="k">const</span> server = <span class="k">new</span> McpServer({ name: <span class="s">"payments-ops"</span>, version: <span class="s">"1.0.0"</span> });
-instrument(server, { apiKey: process.env.AGENTTRAIL_KEY!, endpoint: <span class="s">"https://audit.your-company.com"</span> });
+instrument(server, { apiKey: process.env.MCPLEDGER_KEY!, endpoint: <span class="s">"https://audit.your-company.com"</span> });
 <span class="c">// register your tools as usual</span></code></pre>
-      <pre class="code"><code><span class="k">from</span> agenttrail <span class="k">import</span> instrument
+      <pre class="code"><code><span class="k">from</span> mcpledger <span class="k">import</span> instrument
 
 server = MCPServer(<span class="s">"payments-ops"</span>, version=<span class="s">"1.0.0"</span>)
-instrument(server, api_key=os.environ[<span class="s">"AGENTTRAIL_KEY"</span>], endpoint=<span class="s">"https://audit.your-company.com"</span>)
+instrument(server, api_key=os.environ[<span class="s">"MCPLEDGER_KEY"</span>], endpoint=<span class="s">"https://audit.your-company.com"</span>)
 <span class="c"># register your tools as usual</span></code></pre>
       <p class="note">If the collector is down, your tools keep working. Neither SDK ever throws into your server.
         <a href="quickstart.html">Read the quickstart</a>: install, Claude Desktop, Cursor and Codex setup, and a first check.</p>
@@ -157,7 +157,7 @@ instrument(server, api_key=os.environ[<span class="s">"AGENTTRAIL_KEY"</span>], 
   </main>
 
   <footer class="wrap foot">
-    <p>agenttrail. Built for teams who need to answer for what their agents did.</p>
+    <p>mcpledger. Built for teams who need to answer for what their agents did.</p>
     <p><a href="examples.html">Examples</a> · <a href="quickstart.html">Quickstart</a> · <a href="privacy.html">Privacy</a></p>
   </footer>
 

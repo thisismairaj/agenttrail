@@ -3,7 +3,7 @@ import asyncio
 import pytest
 from conftest import FakeCollector, connect, high_level
 
-from agenttrail import instrument
+from mcpledger import instrument
 
 pytestmark = pytest.mark.anyio
 

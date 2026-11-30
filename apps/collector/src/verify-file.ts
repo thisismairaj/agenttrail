@@ -1,5 +1,5 @@
 // Re-checks an exported log offline, without the collector or its database:
-//   npx tsx apps/collector/src/verify-file.ts agenttrail-export.jsonl [--after-seq N --after-hash H]
+//   npx tsx apps/collector/src/verify-file.ts mcpledger-export.jsonl [--after-seq N --after-hash H]
 // An auditor can run this on the file alone. Exit code 0 = intact, 1 = broken, 2 = bad input.
 import { readFileSync } from "node:fs";
 import { verifyChain, type VerifyResult } from "./chain.js";

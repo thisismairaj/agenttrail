@@ -1,4 +1,4 @@
-# agenttrail
+# mcpledger
 
 An audit trail and analytics for what AI agents do through your MCP server.
 
@@ -15,11 +15,11 @@ An audit trail and analytics for what AI agents do through your MCP server.
 
 ```ts
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { instrument } from "@agenttrail/sdk";
+import { instrument } from "mcpledger";
 
 const server = new McpServer({ name: "payments-ops", version: "1.0.0" });
 instrument(server, {
-  apiKey: process.env.AGENTTRAIL_KEY!,
+  apiKey: process.env.MCPLEDGER_KEY!,
   endpoint: "https://your-collector.example.com",
   identify: (extra) => extra.authInfo?.clientId, // optional: the end user behind the session
 });
@@ -39,10 +39,10 @@ DATABASE_URL=postgres://... npm run dev
 docker compose up      # Postgres + collector
 ```
 
-On the first start it creates a project and prints its API key once (or uses `AGENTTRAIL_BOOTSTRAP_KEY`).
+On the first start it creates a project and prints its API key once (or uses `MCPLEDGER_BOOTSTRAP_KEY`).
 Open http://localhost:8787 and log in with that key.
 
-`npm run demo` sends a few sessions from a pretend payments-operations server (needs `AGENTTRAIL_KEY`).
+`npm run demo` sends a few sessions from a pretend payments-operations server (needs `MCPLEDGER_KEY`).
 
 ## Tests
 

@@ -24,7 +24,7 @@ import anyio.to_thread
 from .redact import _compile, mask_values, redact, redact_string, secret_values
 from .transport import SenderLease, lease_sender
 
-_MARK = "_agenttrail_wrapped"
+_MARK = "_mcpledger_wrapped"
 _STATELESS_SINCE = "2026-07-28"  # MCP protocol version that dropped the initialize handshake
 MAX_ERROR = 500
 MAX_ARGS_BYTES = 32_000  # the collector rejects larger args
@@ -90,7 +90,7 @@ def _lowlevel(server: Any) -> tuple[Any, int]:
         return server, 2
     if isinstance(getattr(server, "request_handlers", None), dict):
         return server, 1
-    raise TypeError("agenttrail: pass an MCPServer, FastMCP or Server from the `mcp` package")
+    raise TypeError("mcpledger: pass an MCPServer, FastMCP or Server from the `mcp` package")
 
 
 def _now_iso() -> str:
@@ -256,7 +256,7 @@ def instrument(
 
     # MCPServer (2.x) shows the client only "Error executing tool <name>" for an unexpected exception.
     # The audit log keeps the real cause, redacted like every other error.
-    hidden_cause: ContextVar[list[str] | None] = ContextVar("agenttrail_hidden_cause", default=None)
+    hidden_cause: ContextVar[list[str] | None] = ContextVar("mcpledger_hidden_cause", default=None)
     original_call_tool = getattr(server, "call_tool", None) if server is not low and major == 2 else None
     if original_call_tool is not None and not getattr(original_call_tool, _MARK, False):
         async def call_tool(*args: Any, **kwargs: Any) -> Any:

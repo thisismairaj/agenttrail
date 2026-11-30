@@ -37,10 +37,10 @@ if [ ! -f "$HOME_DIR/.env" ]; then
   {
     echo "PORT=$PORT"
     echo "PGLITE_DIR=$HOME_DIR/data/pgdata"
-    echo "AGENTTRAIL_TRUST_PROXY=1"
-    echo "AGENTTRAIL_PROJECT_NAME=\"agenttrail demo\""
-    echo "AGENTTRAIL_SIGNING_KEY=$(openssl rand -hex 32)"
-    echo "AGENTTRAIL_BOOTSTRAP_KEY=at_$(openssl rand -hex 24)"
+    echo "MCPLEDGER_TRUST_PROXY=1"
+    echo "MCPLEDGER_PROJECT_NAME=\"mcpledger demo\""
+    echo "MCPLEDGER_SIGNING_KEY=$(openssl rand -hex 32)"
+    echo "MCPLEDGER_BOOTSTRAP_KEY=at_$(openssl rand -hex 24)"
   } > "$HOME_DIR/.env"
 fi
 chown -R "$APP_USER:$APP_USER" "$HOME_DIR/node" "$HOME_DIR/app" "$HOME_DIR/data" "$HOME_DIR/backups" "$HOME_DIR/.env"

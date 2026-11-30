@@ -25,7 +25,7 @@ def install_sigterm_flush(flush_all: Callable[[float], None], seconds: float) ->
 
     def on_sigterm(signum: int, frame: Any) -> None:
         # Flush on another thread: the signal may have interrupted this one while it held a sender lock.
-        worker = threading.Thread(target=flush_all, args=(seconds,), name="agenttrail-exit-flush", daemon=True)
+        worker = threading.Thread(target=flush_all, args=(seconds,), name="mcpledger-exit-flush", daemon=True)
         worker.start()
         worker.join(seconds + 0.5)
         if callable(_previous):

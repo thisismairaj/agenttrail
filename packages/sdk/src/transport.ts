@@ -93,12 +93,12 @@ export class Sender {
           const rejected = await rejectedIn(res);
           if (rejected.length) {
             this.dropped += rejected.length;
-            this.opts.onError?.(new Error(`agenttrail: collector rejected ${rejected.length} events: ${JSON.stringify(rejected.slice(0, 3))}`));
+            this.opts.onError?.(new Error(`mcpledger: collector rejected ${rejected.length} events: ${JSON.stringify(rejected.slice(0, 3))}`));
           }
           return;
         }
         if (res.status >= 400 && res.status < 500 && res.status !== 429) {
-          this.opts.onError?.(new Error(`agenttrail: collector refused the batch (HTTP ${res.status})`));
+          this.opts.onError?.(new Error(`mcpledger: collector refused the batch (HTTP ${res.status})`));
           this.dropped += batch.length;
           return; // a bad key or bad data will not get better by retrying
         }

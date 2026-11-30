@@ -1,6 +1,6 @@
-# agenttrail (Python)
+# mcpledger (Python)
 
-Records every tool call your Python MCP server handles and sends it to an agenttrail collector: who called,
+Records every tool call your Python MCP server handles and sends it to an mcpledger collector: who called,
 which tool, the arguments, the result status, how long it took. Personal data is masked inside your server
 before anything is sent.
 
@@ -13,12 +13,12 @@ low-level `Server`).
 from mcp.server.mcpserver import MCPServer  # mcp 1.x: from mcp.server.fastmcp import FastMCP
 import os
 
-from agenttrail import instrument
+from mcpledger import instrument
 
 server = MCPServer("payments-ops", version="1.0.0")
 trail = instrument(
     server,
-    api_key=os.environ["AGENTTRAIL_KEY"],
+    api_key=os.environ["MCPLEDGER_KEY"],
     endpoint="https://your-collector.example.com",
     identify=lambda ctx: current_user_id(),  # optional: the end user behind the call, from your auth
 )

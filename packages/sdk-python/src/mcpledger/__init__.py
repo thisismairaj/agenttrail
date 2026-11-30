@@ -1,4 +1,4 @@
-"""agenttrail: audit trail and analytics for MCP servers."""
+"""mcpledger: audit trail and analytics for MCP servers."""
 
 from .instrument import Trail, instrument
 from .redact import MASK, redact, redact_string

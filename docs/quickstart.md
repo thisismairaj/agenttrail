@@ -6,11 +6,11 @@ You need: a running collector, an MCP server built with the official TypeScript 
 Python SDK (`mcp`), and the project's API key.
 
 The SDKs are not on npm or PyPI yet. The steps below install them from a checkout of this repository, written
-`<agenttrail>` (for example `/home/you/agenttrail` or `C:/code/agenttrail`).
+`<mcpledger>` (for example `/home/you/mcpledger` or `C:/code/mcpledger`).
 
 ## 1. Start a collector
 
-For a local trial, from `<agenttrail>`:
+For a local trial, from `<mcpledger>`:
 
 ```sh
 npm install
@@ -18,14 +18,14 @@ npm run dev     # http://localhost:8787, prints the API key once
 ```
 
 For a real deployment (Docker, Postgres, HTTPS) see [deploy.md](deploy.md). Keep the API key: it goes into
-`AGENTTRAIL_KEY` below.
+`MCPLEDGER_KEY` below.
 
 ## 2a. Instrument a TypeScript server
 
 ```sh
 mkdir payments-ops && cd payments-ops
 npm init -y && npm pkg set type=module
-npm install @modelcontextprotocol/sdk zod tsx <agenttrail>/packages/sdk
+npm install @modelcontextprotocol/sdk zod tsx <mcpledger>/packages/sdk
 ```
 
 `server.ts`:
@@ -34,12 +34,12 @@ npm install @modelcontextprotocol/sdk zod tsx <agenttrail>/packages/sdk
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
-import { instrument } from "@agenttrail/sdk";
+import { instrument } from "mcpledger";
 
 const server = new McpServer({ name: "payments-ops", version: "1.0.0" });
 instrument(server, {
-  apiKey: process.env.AGENTTRAIL_KEY!,
-  endpoint: process.env.AGENTTRAIL_ENDPOINT ?? "http://localhost:8787",
+  apiKey: process.env.MCPLEDGER_KEY!,
+  endpoint: process.env.MCPLEDGER_ENDPOINT ?? "http://localhost:8787",
 });
 
 server.tool("lookup_customer", { email: z.string() }, async ({ email }) => ({
@@ -58,7 +58,7 @@ process.exit() itself should await trail.close() first. On Windows a SIGTERM fro
 ```sh
 mkdir payments-ops && cd payments-ops
 uv venv .venv
-uv pip install <agenttrail>/packages/sdk-python   # into ./.venv; pulls in the mcp package
+uv pip install <mcpledger>/packages/sdk-python   # into ./.venv; pulls in the mcp package
 ```
 
 `server.py` (mcp 2.x; on mcp 1.x use `from mcp.server.fastmcp import FastMCP` and `FastMCP("payments-ops")`):
@@ -68,13 +68,13 @@ import os
 
 from mcp.server.mcpserver import MCPServer
 
-from agenttrail import instrument
+from mcpledger import instrument
 
 server = MCPServer("payments-ops", version="1.0.0")
 instrument(
     server,
-    api_key=os.environ["AGENTTRAIL_KEY"],
-    endpoint=os.environ.get("AGENTTRAIL_ENDPOINT", "http://localhost:8787"),
+    api_key=os.environ["MCPLEDGER_KEY"],
+    endpoint=os.environ.get("MCPLEDGER_ENDPOINT", "http://localhost:8787"),
 )
 
 
@@ -114,8 +114,8 @@ Settings, Developer, Edit Config opens `claude_desktop_config.json` (macOS:
       "command": "node",
       "args": ["/home/you/payments-ops/node_modules/tsx/dist/cli.mjs", "/home/you/payments-ops/server.ts"],
       "env": {
-        "AGENTTRAIL_KEY": "at_...",
-        "AGENTTRAIL_ENDPOINT": "https://audit.your-company.com"
+        "MCPLEDGER_KEY": "at_...",
+        "MCPLEDGER_ENDPOINT": "https://audit.your-company.com"
       }
     }
   }
@@ -135,15 +135,15 @@ The same JSON goes in `~/.cursor/mcp.json` (every project) or `.cursor/mcp.json`
       "command": "node",
       "args": ["/home/you/payments-ops/node_modules/tsx/dist/cli.mjs", "/home/you/payments-ops/server.ts"],
       "env": {
-        "AGENTTRAIL_KEY": "at_...",
-        "AGENTTRAIL_ENDPOINT": "https://audit.your-company.com"
+        "MCPLEDGER_KEY": "at_...",
+        "MCPLEDGER_ENDPOINT": "https://audit.your-company.com"
       }
     }
   }
 }
 ```
 
-Cursor can also read the key from your shell instead of the file: `"AGENTTRAIL_KEY": "${env:AGENTTRAIL_KEY}"`.
+Cursor can also read the key from your shell instead of the file: `"MCPLEDGER_KEY": "${env:MCPLEDGER_KEY}"`.
 Cursor's settings show whether the server is connected.
 
 ### Codex
@@ -152,8 +152,8 @@ Add the server with the CLI:
 
 ```sh
 codex mcp add payments-ops \
-  --env AGENTTRAIL_KEY=at_... \
-  --env AGENTTRAIL_ENDPOINT=https://audit.your-company.com \
+  --env MCPLEDGER_KEY=at_... \
+  --env MCPLEDGER_ENDPOINT=https://audit.your-company.com \
   -- node /home/you/payments-ops/node_modules/tsx/dist/cli.mjs /home/you/payments-ops/server.ts
 ```
 
@@ -165,8 +165,8 @@ command = "node"
 args = ["/home/you/payments-ops/node_modules/tsx/dist/cli.mjs", "/home/you/payments-ops/server.ts"]
 
 [mcp_servers.payments-ops.env]
-AGENTTRAIL_KEY = "at_..."
-AGENTTRAIL_ENDPOINT = "https://audit.your-company.com"
+MCPLEDGER_KEY = "at_..."
+MCPLEDGER_ENDPOINT = "https://audit.your-company.com"
 ```
 
 `codex mcp list`, or `/mcp` inside Codex, shows whether it loaded.
@@ -179,9 +179,9 @@ session shows the client name, the `lookup_customer` call, and the email masked 
 From the command line:
 
 ```sh
-curl -H "authorization: Bearer $AGENTTRAIL_KEY" https://audit.your-company.com/v1/verify
+curl -H "authorization: Bearer $MCPLEDGER_KEY" https://audit.your-company.com/v1/verify
 # {"ok":true,"checked":1,"startsAfterSeq":0,"brokenAtSeq":null,"reason":null}
-curl -H "authorization: Bearer $AGENTTRAIL_KEY" https://audit.your-company.com/v1/head
+curl -H "authorization: Bearer $MCPLEDGER_KEY" https://audit.your-company.com/v1/head
 # {"seq":1,"hash":"..."}   keep this somewhere the database admins cannot write
 ```
 

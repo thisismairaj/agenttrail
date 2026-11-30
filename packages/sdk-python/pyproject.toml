@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 # The published name. Renaming the package is this line plus "name" in packages/sdk/package.json (docs/release.md).
-name = "agenttrail"
+name = "mcpledger"
 dynamic = ["version"]
 description = "Audit trail and analytics for MCP servers: records every tool call, redacts personal data before it leaves your server."
 readme = "README.md"
@@ -27,19 +27,19 @@ classifiers = [
 dependencies = ["mcp>=1.9"]
 
 [project.urls]
-Source = "https://github.com/thisismairaj/agenttrail"
+Source = "https://github.com/thisismairaj/mcpledger"
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "anyio>=4"]
 
 [tool.hatch.version]
-path = "src/agenttrail/__init__.py"
+path = "src/mcpledger/__init__.py"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/agenttrail"]
+packages = ["src/mcpledger"]
 
 [tool.hatch.build.targets.sdist]
-include = ["/src/agenttrail", "/tests", "/README.md", "/LICENSE", "/pyproject.toml"]
+include = ["/src/mcpledger", "/tests", "/README.md", "/LICENSE", "/pyproject.toml"]
 exclude = ["**/__pycache__"]
 
 [tool.pytest.ini_options]

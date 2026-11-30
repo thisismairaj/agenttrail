@@ -1,4 +1,4 @@
-// Design partner sign-ups for the agenttrail landing page.
+// Design partner sign-ups for the mcpledger landing page.
 // POST JSON { name, email, company, agents } -> stored in KV namespace SIGNUPS, returns JSON.
 // Not deployed yet. See wrangler.toml for the placeholders to fill in.
 

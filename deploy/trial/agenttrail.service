@@ -1,5 +1,5 @@
 [Unit]
-Description=agenttrail collector (hosted trial)
+Description=mcpledger collector (hosted trial)
 After=network-online.target
 Wants=network-online.target
 

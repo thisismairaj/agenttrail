@@ -4,13 +4,13 @@ services:
   db:
     image: postgres:17
     environment:
-      POSTGRES_USER: agenttrail
-      POSTGRES_PASSWORD: agenttrail
-      POSTGRES_DB: agenttrail
+      POSTGRES_USER: mcpledger
+      POSTGRES_PASSWORD: mcpledger
+      POSTGRES_DB: mcpledger
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U agenttrail -d agenttrail"]
+      test: ["CMD-SHELL", "pg_isready -U mcpledger -d mcpledger"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -18,13 +18,13 @@ services:
   collector:
     build: .
     environment:
-      - DATABASE_URL=postgres://agenttrail:agenttrail@db:5432/agenttrail
+      - DATABASE_URL=postgres://mcpledger:mcpledger@db:5432/mcpledger
       - PORT=8787
       # Passed through only when set in your shell or .env.
-      - AGENTTRAIL_PROJECT_NAME
-      - AGENTTRAIL_BOOTSTRAP_KEY
-      - AGENTTRAIL_SIGNING_KEY
-      - AGENTTRAIL_TRUST_PROXY
+      - MCPLEDGER_PROJECT_NAME
+      - MCPLEDGER_BOOTSTRAP_KEY
+      - MCPLEDGER_SIGNING_KEY
+      - MCPLEDGER_TRUST_PROXY
     ports:
       - "127.0.0.1:8787:8787"
     depends_on:

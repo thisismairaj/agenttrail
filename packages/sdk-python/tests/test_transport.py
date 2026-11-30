@@ -4,7 +4,7 @@ import time
 import pytest
 from conftest import FakeCollector
 
-from agenttrail.transport import Sender
+from mcpledger.transport import Sender
 
 
 def event(**kw):

@@ -3,7 +3,7 @@ import asyncio
 import pytest
 from conftest import MCP2, MODES, FakeCollector, add_low_level_tools, connect, high_level, is_error, low_level
 
-from agenttrail import instrument
+from mcpledger import instrument
 
 pytestmark = pytest.mark.anyio
 

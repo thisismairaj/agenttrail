@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import anyio  # noqa: E402
 from conftest import connect, high_level  # noqa: E402
 
-from agenttrail import instrument  # noqa: E402
+from mcpledger import instrument  # noqa: E402
 
 mode = sys.argv[1]
 if mode == "chain":
@@ -22,7 +22,7 @@ elif mode == "ignore":
     signal.signal(signal.SIGTERM, signal.SIG_IGN)
 
 server = high_level("sigterm", "1")
-instrument(server, api_key="k", endpoint=os.environ["AGENTTRAIL_ENDPOINT"], flush_interval=60)
+instrument(server, api_key="k", endpoint=os.environ["MCPLEDGER_ENDPOINT"], flush_interval=60)
 
 
 @server.tool()

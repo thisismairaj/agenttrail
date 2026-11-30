@@ -111,7 +111,7 @@ describe("admin CLI as a process", () => {
   it("runs against PGLITE_DIR, exits 1 with usage on bad input", async () => {
     const run = promisify(execFile);
     const admin = fileURLToPath(new URL("../src/admin.ts", import.meta.url));
-    const dir = mkdtempSync(join(tmpdir(), "agenttrail-admin-"));
+    const dir = mkdtempSync(join(tmpdir(), "mcpledger-admin-"));
     const env = { ...process.env, PGLITE_DIR: dir, DATABASE_URL: "" };
     try {
       const created = await run(process.execPath, ["--import", "tsx", admin, "project", "create", "CLI"], { env });

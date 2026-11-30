@@ -30,7 +30,7 @@ jobs:
       - name: Tarball has the name the quickstart uses
         run: |
           npm pack ./packages/sdk/dist --pack-destination "$RUNNER_TEMP"
-          ls "$RUNNER_TEMP"/agenttrail-sdk-*.tgz
+          ls "$RUNNER_TEMP"/mcpledger-*.tgz
 
   python:
     name: Python ${{ matrix.python }}, mcp ${{ matrix.mcp }}
@@ -70,4 +70,4 @@ jobs:
       - run: uvx twine check --strict dist/*
       # apps/site/quickstart.html tells design partners to install this exact file name
       - name: Wheel has the name the quickstart uses
-        run: ls dist/agenttrail-*-py3-none-any.whl
+        run: ls dist/mcpledger-*-py3-none-any.whl

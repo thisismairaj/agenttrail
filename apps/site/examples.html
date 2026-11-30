@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Examples: agenttrail on real MCP servers</title>
-  <meta name="description" content="agenttrail on real MCP servers: PayPal's and Stripe's official agent toolkits, and your own payments server. The code we ran and what the audit log recorded.">
+  <title>Examples: mcpledger on real MCP servers</title>
+  <meta name="description" content="mcpledger on real MCP servers: PayPal's and Stripe's official agent toolkits, and your own payments server. The code we ran and what the audit log recorded.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="top">
     <div class="wrap row">
-      <a class="logo" href="./"><i></i>agenttrail</a>
+      <a class="logo" href="./"><i></i>mcpledger</a>
       <nav class="links"><a href="./#what">What it does</a><a href="examples.html">Examples</a><a href="quickstart.html">Quickstart</a>
         <a class="btn small" href="./#partner">Become a design partner</a></nav>
     </div>
@@ -18,8 +18,8 @@
 
   <main class="wrap doc qs">
     <p class="eyebrow">Examples</p>
-    <h1>agenttrail on real MCP servers</h1>
-    <p class="lead">agenttrail goes inside an MCP server built with the official TypeScript or Python SDK. That covers the
+    <h1>mcpledger on real MCP servers</h1>
+    <p class="lead">mcpledger goes inside an MCP server built with the official TypeScript or Python SDK. That covers the
       servers you write yourself, and the official agent toolkits that payment companies publish as packages. Below is the
       code we ran and what the audit log recorded.</p>
     <ol class="toc">
@@ -34,16 +34,16 @@
       built on the official TypeScript SDK. You choose which PayPal actions it exposes. We tested version 1.11.0.</p>
     <pre class="code"><code><span class="k">import</span> { PayPalAgentToolkit } <span class="k">from</span> <span class="s">"@paypal/agent-toolkit/mcp"</span>;
 <span class="k">import</span> { StdioServerTransport } <span class="k">from</span> <span class="s">"@modelcontextprotocol/sdk/server/stdio.js"</span>;
-<span class="k">import</span> { instrument } <span class="k">from</span> <span class="s">"@agenttrail/sdk"</span>;
+<span class="k">import</span> { instrument } <span class="k">from</span> <span class="s">"mcpledger"</span>;
 
 <span class="k">const</span> server = <span class="k">new</span> PayPalAgentToolkit({
   accessToken: process.env.PAYPAL_ACCESS_TOKEN!,
   configuration: { actions: { invoices: { create: <span class="k">true</span>, list: <span class="k">true</span> } }, context: { sandbox: <span class="k">true</span> } },
 });
-instrument(server, { apiKey: process.env.AGENTTRAIL_KEY!, endpoint: process.env.AGENTTRAIL_ENDPOINT! });
+instrument(server, { apiKey: process.env.MCPLEDGER_KEY!, endpoint: process.env.MCPLEDGER_ENDPOINT! });
 <span class="k">await</span> server.connect(<span class="k">new</span> StdioServerTransport());</code></pre>
     <p>We connected a test MCP client and called <code>list_invoices</code>, then <code>create_invoice</code> for a
-      customer's email address. This is the event agenttrail stored for the invoice, as it appears in the export:</p>
+      customer's email address. This is the event mcpledger stored for the invoice, as it appears in the export:</p>
     <pre class="code"><code>{
   <span class="s">"seq"</span>: 6,
   <span class="s">"client_name"</span>: <span class="s">"example-client"</span>,
@@ -63,20 +63,20 @@ instrument(server, { apiKey: process.env.AGENTTRAIL_KEY!, endpoint: process.env.
       intact: 6 events from three test runs of two calls each.</p>
     <p class="note">One thing we learned. We ran this with a made-up PayPal token, so PayPal answered both calls with a 401.
       The toolkit passes that back as a normal result rather than an MCP error, so the events say <code>"ok"</code>.
-      agenttrail records the status the server reports. To see the API failure itself, the toolkit would have to mark the
+      mcpledger records the status the server reports. To see the API failure itself, the toolkit would have to mark the
       result as an error.</p>
 
     <h2 id="stripe">2. Stripe Agent Toolkit</h2>
     <p>Stripe's official package <code>@stripe/agent-toolkit</code> has <code>StripeAgentToolkit</code>, also an MCP server
       built on the official TypeScript SDK. It registers Stripe's tools when you call <code>initialize()</code>, and runs
-      each call through Stripe's own MCP service. agenttrail catches tools registered after <code>instrument()</code>, so the
+      each call through Stripe's own MCP service. mcpledger catches tools registered after <code>instrument()</code>, so the
       order does not matter. We tested version 0.9.1.</p>
     <pre class="code"><code><span class="k">import</span> { StripeAgentToolkit } <span class="k">from</span> <span class="s">"@stripe/agent-toolkit/modelcontextprotocol"</span>;
 <span class="k">import</span> { StdioServerTransport } <span class="k">from</span> <span class="s">"@modelcontextprotocol/sdk/server/stdio.js"</span>;
-<span class="k">import</span> { instrument } <span class="k">from</span> <span class="s">"@agenttrail/sdk"</span>;
+<span class="k">import</span> { instrument } <span class="k">from</span> <span class="s">"mcpledger"</span>;
 
 <span class="k">const</span> server = <span class="k">new</span> StripeAgentToolkit({ secretKey: process.env.STRIPE_SECRET_KEY!, configuration: {} });
-instrument(server, { apiKey: process.env.AGENTTRAIL_KEY!, endpoint: process.env.AGENTTRAIL_ENDPOINT! });
+instrument(server, { apiKey: process.env.MCPLEDGER_KEY!, endpoint: process.env.MCPLEDGER_ENDPOINT! });
 <span class="k">await</span> server.initialize();
 <span class="k">await</span> server.connect(<span class="k">new</span> StdioServerTransport());</code></pre>
     <p class="note">We checked that <code>instrument()</code> accepts this server. We have not run Stripe calls through it:
@@ -84,11 +84,11 @@ instrument(server, { apiKey: process.env.AGENTTRAIL_KEY!, endpoint: process.env.
       secret key.</p>
 
     <h2 id="own">3. Your own payments server</h2>
-    <p>This is the case agenttrail is built for: your team writes an MCP server over your own systems, and agents use it to
+    <p>This is the case mcpledger is built for: your team writes an MCP server over your own systems, and agents use it to
       look up customers, issue refunds or freeze cards. The screenshot below is from such a server, our demo
       <code>payments-ops</code>, with an alert rule on refunds above 500.</p>
     <figure class="shot">
-      <img src="img/session.png" width="1280" height="790" loading="lazy" alt="A session in the agenttrail dashboard: lookup_customer ok, issue_refund of 900 failed and flagged by the alert Refund over 500, then issue_refund ok.">
+      <img src="img/session.png" width="1280" height="790" loading="lazy" alt="A session in the mcpledger dashboard: lookup_customer ok, issue_refund of 900 failed and flagged by the alert Refund over 500, then issue_refund ok.">
       <figcaption>One session of the demo payments server: each call in order, the alert, and the masked arguments.</figcaption>
     </figure>
     <p>The same four lines work in Python with the official <code>mcp</code> package. The <a href="quickstart.html">quickstart</a>
@@ -106,7 +106,7 @@ instrument(server, { apiKey: process.env.AGENTTRAIL_KEY!, endpoint: process.env.
   </main>
 
   <footer class="wrap foot">
-    <p>agenttrail. Built for teams who need to answer for what their agents did.</p>
+    <p>mcpledger. Built for teams who need to answer for what their agents did.</p>
     <p><a href="examples.html">Examples</a> · <a href="quickstart.html">Quickstart</a> · <a href="privacy.html">Privacy</a></p>
   </footer>
 </body>

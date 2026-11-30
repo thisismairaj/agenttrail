@@ -59,7 +59,7 @@ const NAV: [Page, string, string][] = [
 
 function doc(title: string, inner: string, extraCss = "") {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)} · agenttrail</title><style>${CSS}${extraCss}</style></head><body>${inner}</body></html>`;
+<title>${esc(title)} · mcpledger</title><style>${CSS}${extraCss}</style></head><body>${inner}</body></html>`;
 }
 
 /** The app frame: dark sidebar, then the page title with the chain status pill, then the page. */
@@ -68,7 +68,7 @@ export function layout(title: string, body: string, shell?: Shell, opts: { actio
   const nav = NAV.map(([key, href, label]) => `<a href="${href}"${key === shell.page ? ` class="on" aria-current="page"` : ""}>${label}</a>`).join("");
   return doc(
     title,
-    `<div class="app"><aside class="side"><a class="brand" href="/"><i></i>agenttrail</a>
+    `<div class="app"><aside class="side"><a class="brand" href="/"><i></i>mcpledger</a>
 <div class="proj" title="More projects come later"><small>Project</small><b>${esc(shell.project)}</b></div>
 <nav class="nav">${nav}</nav><a class="out" href="/logout">Log out</a></aside>
 <main class="content"><div class="bar"><h1>${esc(title)}</h1><div class="bar">${opts.actions ?? ""}${statusPill(shell.chain)}</div></div>${body}</main></div>`,
@@ -79,7 +79,7 @@ export function layout(title: string, body: string, shell?: Shell, opts: { actio
 export function loginPage(error?: string) {
   return layout(
     "Log in",
-    `<form class="login box" method="post" action="/login"><div class="brand" style="color:var(--ink)"><i></i>agenttrail</div>
+    `<form class="login box" method="post" action="/login"><div class="brand" style="color:var(--ink)"><i></i>mcpledger</div>
 <h1>Open your project</h1>${error ? `<p class="err">${esc(error)}</p>` : ""}
 <label>Project API key<input name="key" type="password" autocomplete="off" required></label>
 <button>Open</button><p class="muted">You stay logged in through a session cookie that scripts cannot read.</p></form>`,

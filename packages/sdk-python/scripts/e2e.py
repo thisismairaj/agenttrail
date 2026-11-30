@@ -10,7 +10,7 @@ import urllib.request
 import anyio
 from mcp import types
 
-from agenttrail import instrument
+from mcpledger import instrument
 
 
 def server_and_client():

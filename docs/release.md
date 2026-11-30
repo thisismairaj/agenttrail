@@ -5,20 +5,20 @@ name is chosen.
 
 ## The names live in two lines
 
-- **TypeScript:** `"name"` in `packages/sdk/package.json` (now `@agenttrail/sdk`). A scoped name needs the npm
-  organisation (here `agenttrail`) to exist under your account first.
-- **Python:** `name` in `packages/sdk-python/pyproject.toml` (now `agenttrail`). The import name stays `agenttrail`
-  unless you also rename the `src/agenttrail` folder.
+- **TypeScript:** `"name"` in `packages/sdk/package.json` (now `mcpledger`). A scoped name needs the npm
+  organisation (here `mcpledger`) to exist under your account first.
+- **Python:** `name` in `packages/sdk-python/pyproject.toml` (now `mcpledger`). The import name stays `mcpledger`
+  unless you also rename the `src/mcpledger` folder.
 
 Design partners install the two built files by name, as the public quickstart (`apps/site/quickstart.html`) shows:
-`agenttrail-sdk-<version>.tgz` (`npm pack ./packages/sdk/dist`) and `agenttrail-<version>-py3-none-any.whl`
+`mcpledger-<version>.tgz` (`npm pack ./packages/sdk/dist`) and `mcpledger-<version>-py3-none-any.whl`
 (`uv build`). A rename changes those file names, so it also means updating that page; CI checks both names.
 
-The collector imports the TypeScript SDK by its package name (`@agenttrail/sdk` in `apps/collector`), so a TS rename
+The collector imports the TypeScript SDK by its package name (`mcpledger` in `apps/collector`), so a TS rename
 also changes that import and the collector's dependency line.
 
 Versions: `"version"` in `packages/sdk/package.json`, and `__version__` in
-`packages/sdk-python/src/agenttrail/__init__.py` (the pyproject reads it from there).
+`packages/sdk-python/src/mcpledger/__init__.py` (the pyproject reads it from there).
 
 ## TypeScript (npm)
 
@@ -54,7 +54,7 @@ docker run --rm -v "$PWD/dist:/dist:ro" python:3.12-slim \
 ```
 
 To try the upload first, use TestPyPI: `uvx twine upload --repository testpypi dist/*`, then
-`pip install -i https://test.pypi.org/simple/ agenttrail`.
+`pip install -i https://test.pypi.org/simple/ mcpledger`.
 
 ## CI
 

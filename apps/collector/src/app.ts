@@ -74,7 +74,7 @@ export function createApp(db: Db, opts: AppOptions = {}) {
     if (cp) lines.push(JSON.stringify({ checkpoint: cp }));
     for await (const e of eventsInOrder(db, project.id)) lines.push(JSON.stringify({ ...e, seq: Number(e.seq) }));
     c.header("content-type", "application/x-ndjson");
-    c.header("content-disposition", `attachment; filename="agenttrail-${project.id}.jsonl"`);
+    c.header("content-disposition", `attachment; filename="mcpledger-${project.id}.jsonl"`);
     return c.body(lines.join("\n") + (lines.length ? "\n" : ""));
   });
 

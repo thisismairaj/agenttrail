@@ -110,7 +110,7 @@ export async function evaluate(db: Db, projectId: string, events: any[], post: t
     );
     if (f.rule.webhook_url) {
       // text works for Slack-style hooks; the other fields are for anything else
-      const body = JSON.stringify({ text: `[agenttrail] ${f.rule.name}: ${f.message}`, rule: f.rule.name, event_seq: f.seq, message: f.message });
+      const body = JSON.stringify({ text: `[mcpledger] ${f.rule.name}: ${f.message}`, rule: f.rule.name, event_seq: f.seq, message: f.message });
       post(f.rule.webhook_url, { method: "POST", headers: { "content-type": "application/json" }, body, signal: AbortSignal.timeout(5000) }).catch(() => {});
     }
   }

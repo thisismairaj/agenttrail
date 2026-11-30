@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Quickstart: agenttrail</title>
-  <meta name="description" content="Record every tool call your MCP server handles with agenttrail, then use the server from Claude Desktop, Cursor or Codex. TypeScript and Python, about 15 minutes.">
+  <title>Quickstart: mcpledger</title>
+  <meta name="description" content="Record every tool call your MCP server handles with mcpledger, then use the server from Claude Desktop, Cursor or Codex. TypeScript and Python, about 15 minutes.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="top">
     <div class="wrap row">
-      <a class="logo" href="./"><i></i>agenttrail</a>
+      <a class="logo" href="./"><i></i>mcpledger</a>
       <nav class="links"><a href="./#what">What it does</a><a href="examples.html">Examples</a><a href="quickstart.html">Quickstart</a>
         <a class="btn small" href="./#partner">Become a design partner</a></nav>
     </div>
@@ -19,7 +19,7 @@
   <main class="wrap doc qs">
     <p class="eyebrow">Quickstart</p>
     <h1>Record your MCP server's tool calls</h1>
-    <p class="lead">Add agenttrail to an MCP server built with the official TypeScript or Python SDK, then use the server from
+    <p class="lead">Add mcpledger to an MCP server built with the official TypeScript or Python SDK, then use the server from
       Claude Desktop, Cursor or Codex. About 15 minutes.</p>
     <ol class="toc">
       <li><a href="#key">Get your project key</a></li>
@@ -37,29 +37,29 @@
       <li><strong>Self-hosting:</strong> the collector is one Node service and Postgres, run with Docker in your own cloud
         account and region. We share the deploy guide during onboarding.</li>
     </ul>
-    <p>Below, the key is <code>AGENTTRAIL_KEY</code> and the address is <code>AGENTTRAIL_ENDPOINT</code>, for example
+    <p>Below, the key is <code>MCPLEDGER_KEY</code> and the address is <code>MCPLEDGER_ENDPOINT</code>, for example
       <code>https://audit.your-company.com</code>.</p>
 
     <h2 id="install">2. Install the SDK</h2>
     <p>The SDKs are not on npm or PyPI yet. During onboarding we send you the package files: an npm package for TypeScript
       and a wheel for Python.</p>
     <pre class="code"><code><span class="c"># TypeScript</span>
-npm install @modelcontextprotocol/sdk zod ./agenttrail-sdk-&lt;version&gt;.tgz
+npm install @modelcontextprotocol/sdk zod ./mcpledger-&lt;version&gt;.tgz
 
 <span class="c"># Python (3.10 or newer)</span>
-uv pip install ./agenttrail-&lt;version&gt;-py3-none-any.whl   <span class="c"># pulls in the mcp package</span></code></pre>
+uv pip install ./mcpledger-&lt;version&gt;-py3-none-any.whl   <span class="c"># pulls in the mcp package</span></code></pre>
 
     <h2 id="ts">3a. Instrument a TypeScript server</h2>
     <p>Call <code>instrument()</code> once, right after you create the server. Your tools stay as they are.</p>
     <pre class="code"><code><span class="k">import</span> { McpServer } <span class="k">from</span> <span class="s">"@modelcontextprotocol/sdk/server/mcp.js"</span>;
 <span class="k">import</span> { StdioServerTransport } <span class="k">from</span> <span class="s">"@modelcontextprotocol/sdk/server/stdio.js"</span>;
 <span class="k">import</span> { z } <span class="k">from</span> <span class="s">"zod"</span>;
-<span class="k">import</span> { instrument } <span class="k">from</span> <span class="s">"@agenttrail/sdk"</span>;
+<span class="k">import</span> { instrument } <span class="k">from</span> <span class="s">"mcpledger"</span>;
 
 <span class="k">const</span> server = <span class="k">new</span> McpServer({ name: <span class="s">"payments-ops"</span>, version: <span class="s">"1.0.0"</span> });
 instrument(server, {
-  apiKey: process.env.AGENTTRAIL_KEY!,
-  endpoint: process.env.AGENTTRAIL_ENDPOINT!,
+  apiKey: process.env.MCPLEDGER_KEY!,
+  endpoint: process.env.MCPLEDGER_ENDPOINT!,
 });
 
 server.tool(<span class="s">"lookup_customer"</span>, { email: z.string() }, <span class="k">async</span> ({ email }) =&gt; ({
@@ -75,10 +75,10 @@ server.tool(<span class="s">"lookup_customer"</span>, { email: z.string() }, <sp
 
 <span class="k">from</span> mcp.server.mcpserver <span class="k">import</span> MCPServer
 
-<span class="k">from</span> agenttrail <span class="k">import</span> instrument
+<span class="k">from</span> mcpledger <span class="k">import</span> instrument
 
 server = MCPServer(<span class="s">"payments-ops"</span>, version=<span class="s">"1.0.0"</span>)
-instrument(server, api_key=os.environ[<span class="s">"AGENTTRAIL_KEY"</span>], endpoint=os.environ[<span class="s">"AGENTTRAIL_ENDPOINT"</span>])
+instrument(server, api_key=os.environ[<span class="s">"MCPLEDGER_KEY"</span>], endpoint=os.environ[<span class="s">"MCPLEDGER_ENDPOINT"</span>])
 
 
 @server.tool()
@@ -105,19 +105,19 @@ instrument(server, api_key=os.environ[<span class="s">"AGENTTRAIL_KEY"</span>], 
     <span class="s">"payments-ops"</span>: {
       <span class="s">"command"</span>: <span class="s">"node"</span>,
       <span class="s">"args"</span>: [<span class="s">"/home/you/payments-ops/node_modules/tsx/dist/cli.mjs"</span>, <span class="s">"/home/you/payments-ops/server.ts"</span>],
-      <span class="s">"env"</span>: { <span class="s">"AGENTTRAIL_KEY"</span>: <span class="s">"at_..."</span>, <span class="s">"AGENTTRAIL_ENDPOINT"</span>: <span class="s">"https://audit.your-company.com"</span> }
+      <span class="s">"env"</span>: { <span class="s">"MCPLEDGER_KEY"</span>: <span class="s">"at_..."</span>, <span class="s">"MCPLEDGER_ENDPOINT"</span>: <span class="s">"https://audit.your-company.com"</span> }
     }
   }
 }</code></pre>
 
     <h3>Cursor</h3>
     <p>The same JSON goes in <code>~/.cursor/mcp.json</code> (every project) or <code>.cursor/mcp.json</code> in one
-      project. Cursor can also read the key from your shell: <code>"AGENTTRAIL_KEY": "${env:AGENTTRAIL_KEY}"</code>.</p>
+      project. Cursor can also read the key from your shell: <code>"MCPLEDGER_KEY": "${env:MCPLEDGER_KEY}"</code>.</p>
 
     <h3>Codex</h3>
     <pre class="code"><code>codex mcp add payments-ops \
-  --env AGENTTRAIL_KEY=at_... \
-  --env AGENTTRAIL_ENDPOINT=https://audit.your-company.com \
+  --env MCPLEDGER_KEY=at_... \
+  --env MCPLEDGER_ENDPOINT=https://audit.your-company.com \
   -- node /home/you/payments-ops/node_modules/tsx/dist/cli.mjs /home/you/payments-ops/server.ts</code></pre>
     <p class="note">Or add a <code>[mcp_servers.payments-ops]</code> table with <code>command</code>, <code>args</code> and
       an <code>env</code> table to <code>~/.codex/config.toml</code>. <code>codex mcp list</code> shows whether it loaded.</p>
@@ -126,10 +126,10 @@ instrument(server, api_key=os.environ[<span class="s">"AGENTTRAIL_KEY"</span>], 
     <p>Ask the agent to look up a customer by email. Then open your collector's address in a browser and log in with the
       key. The session shows the client, the <code>lookup_customer</code> call, and the email masked as
       <code>[email]</code>.</p>
-    <pre class="code"><code>curl -H <span class="s">"authorization: Bearer $AGENTTRAIL_KEY"</span> $AGENTTRAIL_ENDPOINT/v1/verify
+    <pre class="code"><code>curl -H <span class="s">"authorization: Bearer $MCPLEDGER_KEY"</span> $MCPLEDGER_ENDPOINT/v1/verify
 <span class="ok">{"ok":true,"checked":1,"startsAfterSeq":0,"brokenAtSeq":null,"reason":null}</span>
 
-curl -H <span class="s">"authorization: Bearer $AGENTTRAIL_KEY"</span> $AGENTTRAIL_ENDPOINT/v1/head
+curl -H <span class="s">"authorization: Bearer $MCPLEDGER_KEY"</span> $MCPLEDGER_ENDPOINT/v1/head
 {"seq":1,"hash":"..."}   <span class="c"># keep this somewhere the database admins cannot write</span></code></pre>
 
     <h2>Next</h2>
@@ -145,7 +145,7 @@ curl -H <span class="s">"authorization: Bearer $AGENTTRAIL_KEY"</span> $AGENTTRA
   </main>
 
   <footer class="wrap foot">
-    <p>agenttrail. Built for teams who need to answer for what their agents did.</p>
+    <p>mcpledger. Built for teams who need to answer for what their agents did.</p>
     <p><a href="examples.html">Examples</a> · <a href="quickstart.html">Quickstart</a> · <a href="privacy.html">Privacy</a></p>
   </footer>
 </body>

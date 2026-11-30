@@ -87,7 +87,7 @@ class Sender:
         self._send_lock = threading.Lock()  # one batch in flight at a time
         self._wake = threading.Event()
         self._closed = threading.Event()
-        self._thread = threading.Thread(target=self._run, name="agenttrail-sender", daemon=True)
+        self._thread = threading.Thread(target=self._run, name="mcpledger-sender", daemon=True)
         self._thread.start()
 
     def push(self, event: dict[str, Any]) -> None:
@@ -161,14 +161,14 @@ class Sender:
                     rejected = self._rejected(reply)
                     if rejected:
                         self._drop(len(rejected))
-                        self._report(RuntimeError(f"agenttrail: collector rejected {len(rejected)} events: {rejected[:3]}"))
+                        self._report(RuntimeError(f"mcpledger: collector rejected {len(rejected)} events: {rejected[:3]}"))
                     return
                 if 400 <= status < 500 and status != 429:
                     # a bad key or bad data will not get better by retrying
-                    self._report(RuntimeError(f"agenttrail: collector refused the batch (HTTP {status})"))
+                    self._report(RuntimeError(f"mcpledger: collector refused the batch (HTTP {status})"))
                     break
                 if attempt == 2:
-                    self._report(RuntimeError(f"agenttrail: collector failed (HTTP {status})"))
+                    self._report(RuntimeError(f"mcpledger: collector failed (HTTP {status})"))
             except Exception as err:
                 if attempt == 2:
                     self._report(err)

@@ -1,5 +1,5 @@
 {
-  "name": "@agenttrail/collector",
+  "name": "mcpledger-collector",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -7,7 +7,7 @@
     "start": "tsx src/server.ts"
   },
   "dependencies": {
-    "@agenttrail/sdk": "*",
+    "mcpledger": "*",
     "@hono/node-server": "^1.19.0",
     "hono": "^4.10.0",
     "pg": "^8.16.0",

@@ -1,14 +1,14 @@
 // A pretend payments-operations MCP server, instrumented, driven by a few agent sessions.
-// Run the collector first (npm run dev), then: AGENTTRAIL_KEY=<key> npm run demo
+// Run the collector first (npm run dev), then: MCPLEDGER_KEY=<key> npm run demo
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { z } from "zod";
-import { instrument } from "@agenttrail/sdk";
+import { instrument } from "mcpledger";
 
-const key = process.env.AGENTTRAIL_KEY;
-if (!key) throw new Error("set AGENTTRAIL_KEY to the project's API key");
-const endpoint = process.env.AGENTTRAIL_ENDPOINT ?? "http://localhost:8787";
+const key = process.env.MCPLEDGER_KEY;
+if (!key) throw new Error("set MCPLEDGER_KEY to the project's API key");
+const endpoint = process.env.MCPLEDGER_ENDPOINT ?? "http://localhost:8787";
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const text = (t: string) => ({ content: [{ type: "text" as const, text: t }] });
 

@@ -1,6 +1,6 @@
 # The landing page and its sign-up endpoint, deployed as one Worker on the workers.dev subdomain.
 # Deploy from this folder: npx wrangler@4 deploy
-name = "agenttrail-site"
+name = "mcpledger-site"
 main = "worker/index.js"
 compatibility_date = "2026-11-01"
 workers_dev = true
@@ -12,7 +12,7 @@ run_worker_first = ["/api/*"]
 
 [vars]
 # The page posts to its own origin; set this to the deployed URL (and any custom domain later).
-ALLOWED_ORIGINS = "https://agenttrail-site.thisismairaj.workers.dev"
+ALLOWED_ORIGINS = "https://mcpledger-site.thisismairaj.workers.dev"
 
 [[kv_namespaces]]
 binding = "SIGNUPS"

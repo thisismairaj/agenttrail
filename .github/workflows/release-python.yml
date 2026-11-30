@@ -2,7 +2,7 @@ name: Release Python SDK
 
 # Publishes packages/sdk-python to PyPI when a tag like py-v0.1.0 is pushed.
 # Uses PyPI Trusted Publishing (no API token): on pypi.org, add a publisher for
-# owner thisismairaj, repository agenttrail, workflow release-python.yml, environment pypi.
+# owner thisismairaj, repository mcpledger, workflow release-python.yml, environment pypi.
 on:
   push:
     tags: ["py-v*"]
@@ -23,7 +23,7 @@ jobs:
           python-version: "3.12"
       - name: Tag matches the package version
         run: |
-          version="$(grep -oP '__version__ = "\K[^"]+' src/agenttrail/__init__.py)"
+          version="$(grep -oP '__version__ = "\K[^"]+' src/mcpledger/__init__.py)"
           test "py-v$version" = "${GITHUB_REF_NAME}" || { echo "tag ${GITHUB_REF_NAME} != py-v$version"; exit 1; }
       - run: uv build
       - run: uvx twine check --strict dist/*

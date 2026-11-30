@@ -1,4 +1,4 @@
-"""SIGTERM flushes the queue, then the signal does what it did before agenttrail was imported.
+"""SIGTERM flushes the queue, then the signal does what it did before mcpledger was imported.
 
 The child raises SIGTERM itself with signal.raise_signal, which runs Python handlers on every platform. On
 Windows a SIGTERM sent from another process (os.kill, a supervisor) ends the process without running any
@@ -15,7 +15,7 @@ CHILD = os.path.join(os.path.dirname(__file__), "sigterm_child.py")
 
 
 def run_child(mode: str, url: str) -> subprocess.CompletedProcess:
-    env = {**os.environ, "AGENTTRAIL_ENDPOINT": url}
+    env = {**os.environ, "MCPLEDGER_ENDPOINT": url}
     return subprocess.run([sys.executable, CHILD, mode], env=env, capture_output=True, text=True, timeout=60)
 
 
@@ -42,7 +42,7 @@ def test_an_ignored_sigterm_stays_ignored(collector):
 
 @pytest.mark.skipif(sys.platform == "win32", reason="Windows ends the process on an outside SIGTERM without handlers")
 def test_sigterm_from_another_process(collector):
-    env = {**os.environ, "AGENTTRAIL_ENDPOINT": collector.url}
+    env = {**os.environ, "MCPLEDGER_ENDPOINT": collector.url}
     proc = subprocess.Popen([sys.executable, CHILD, "wait"], env=env, stdout=subprocess.PIPE, text=True)
     assert proc.stdout.readline().strip() == "ready"
     proc.terminate()

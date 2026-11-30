@@ -48,7 +48,7 @@ describe("flush on process exit (real stdio child process)", () => {
   it("delivers every event when the client closes right after its calls", async () => {
     const col = await fakeCollector();
     http = col.http;
-    await callAndCloseAtOnce({ AGENTTRAIL_ENDPOINT: col.url });
+    await callAndCloseAtOnce({ MCPLEDGER_ENDPOINT: col.url });
     await until(() => col.events.length >= 3, 3000);
     expect(col.events.map((e) => e.tool)).toEqual(["ping", "ping", "ping"]);
   }, 20_000);
@@ -56,14 +56,14 @@ describe("flush on process exit (real stdio child process)", () => {
   it("delivers them from a server that stays alive after stdin ends, before the client has to kill it", async () => {
     const col = await fakeCollector();
     http = col.http;
-    await callAndCloseAtOnce({ AGENTTRAIL_ENDPOINT: col.url, KEEP_ALIVE: "1" });
+    await callAndCloseAtOnce({ MCPLEDGER_ENDPOINT: col.url, KEEP_ALIVE: "1" });
     expect(col.events).toHaveLength(3);
   }, 20_000);
 
   it("does not hold exit more than about 2 s when the collector is down", async () => {
     const col = await fakeCollector();
     await new Promise((r) => col.http.close(r));
-    const took = await callAndCloseAtOnce({ AGENTTRAIL_ENDPOINT: col.url });
+    const took = await callAndCloseAtOnce({ MCPLEDGER_ENDPOINT: col.url });
     expect(took).toBeLessThan(4000);
   }, 20_000);
 });

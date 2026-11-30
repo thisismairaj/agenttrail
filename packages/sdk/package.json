@@ -1,5 +1,5 @@
 {
-  "name": "@agenttrail/sdk",
+  "name": "mcpledger",
   "version": "0.1.0",
   "description": "Audit trail and analytics for MCP servers: records every tool call, redacts personal data before it leaves your server.",
   "private": true,
@@ -17,7 +17,7 @@
     },
     "repository": {
       "type": "git",
-      "url": "git+https://github.com/thisismairaj/agenttrail.git",
+      "url": "git+https://github.com/thisismairaj/mcpledger.git",
       "directory": "packages/sdk"
     },
     "keywords": [

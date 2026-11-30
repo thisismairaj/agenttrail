@@ -1,4 +1,4 @@
-# agenttrail collector. Build: docker build -t agenttrail-collector .   Run: see docs/deploy.md
+# mcpledger collector. Build: docker build -t mcpledger-collector .   Run: see docs/deploy.md
 # Stage 1 compiles the TypeScript collector (and the SDK's redaction code it imports) into one ES module.
 FROM node:24-slim AS build
 WORKDIR /app
