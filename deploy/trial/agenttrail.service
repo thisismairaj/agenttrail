@@ -16,7 +16,7 @@ PrivateTmp=true
 ProtectSystem=strict
 ProtectHome=read-only
 ReadWritePaths=/home/agenttrail/data
-MemoryMax=512M
+MemoryMax=1G
 
 [Install]
 WantedBy=multi-user.target
