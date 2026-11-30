@@ -11,7 +11,7 @@
   <header class="top">
     <div class="wrap row">
       <a class="logo" href="./"><i></i>mcpledger</a>
-      <nav class="links"><a href="./#what">What it does</a><a href="examples.html">Examples</a><a href="quickstart.html">Quickstart</a>
+      <nav class="links"><a href="./#what">What it does</a><a href="examples.html">Examples</a><a href="quickstart.html">Quickstart</a><a href="https://github.com/thisismairaj/mcpledger">GitHub</a>
         <a class="btn small" href="./#partner">Become a design partner</a></nav>
     </div>
   </header>
@@ -41,13 +41,13 @@
       <code>https://audit.your-company.com</code>.</p>
 
     <h2 id="install">2. Install the SDK</h2>
-    <p>The SDKs are not on npm or PyPI yet. During onboarding we send you the package files: an npm package for TypeScript
-      and a wheel for Python.</p>
+    <p>The TypeScript SDK is on <a href="https://www.npmjs.com/package/mcpledger">npm</a> and the Python SDK on
+      <a href="https://pypi.org/project/mcpledger/">PyPI</a>, both named <code>mcpledger</code>.</p>
     <pre class="code"><code><span class="c"># TypeScript</span>
-npm install @modelcontextprotocol/sdk zod ./mcpledger-&lt;version&gt;.tgz
+npm install mcpledger @modelcontextprotocol/sdk zod
 
 <span class="c"># Python (3.10 or newer)</span>
-uv pip install ./mcpledger-&lt;version&gt;-py3-none-any.whl   <span class="c"># pulls in the mcp package</span></code></pre>
+pip install mcpledger   <span class="c"># or: uv add mcpledger (pulls in the mcp package)</span></code></pre>
 
     <h2 id="ts">3a. Instrument a TypeScript server</h2>
     <p>Call <code>instrument()</code> once, right after you create the server. Your tools stay as they are.</p>

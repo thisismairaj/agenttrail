@@ -5,7 +5,7 @@ Record every tool call your MCP server handles, then use it from Claude Desktop,
 You need: a running collector, an MCP server built with the official TypeScript SDK (`@modelcontextprotocol/sdk`) or
 Python SDK (`mcp`), and the project's API key.
 
-The SDKs are not on npm or PyPI yet. The steps below install them from a checkout of this repository, written
+The SDKs are on npm and PyPI as `mcpledger`. The collector runs from a checkout of this repository, written
 `<mcpledger>` (for example `/home/you/mcpledger` or `C:/code/mcpledger`).
 
 ## 1. Start a collector
@@ -25,7 +25,7 @@ For a real deployment (Docker, Postgres, HTTPS) see [deploy.md](deploy.md). Keep
 ```sh
 mkdir payments-ops && cd payments-ops
 npm init -y && npm pkg set type=module
-npm install @modelcontextprotocol/sdk zod tsx <mcpledger>/packages/sdk
+npm install mcpledger @modelcontextprotocol/sdk zod tsx
 ```
 
 `server.ts`:
@@ -58,7 +58,7 @@ process.exit() itself should await trail.close() first. On Windows a SIGTERM fro
 ```sh
 mkdir payments-ops && cd payments-ops
 uv venv .venv
-uv pip install <mcpledger>/packages/sdk-python   # into ./.venv; pulls in the mcp package
+uv pip install mcpledger   # into ./.venv; pulls in the mcp package
 ```
 
 `server.py` (mcp 2.x; on mcp 1.x use `from mcp.server.fastmcp import FastMCP` and `FastMCP("payments-ops")`):

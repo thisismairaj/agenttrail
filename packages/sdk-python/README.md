@@ -7,6 +7,12 @@ before anything is sent.
 Works with the official `mcp` package, version 1 (`FastMCP`, low-level `Server`) and version 2 (`MCPServer`,
 low-level `Server`).
 
+## Install
+
+```sh
+pip install mcpledger   # or: uv add mcpledger
+```
+
 ## Use it
 
 ```python
