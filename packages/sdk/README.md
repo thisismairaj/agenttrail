@@ -1,7 +1,7 @@
-# mcpledger
+# MCPLedger
 
 Records every tool call on a TypeScript MCP server (`McpServer` or the low-level `Server` from
-`@modelcontextprotocol/sdk`) and sends it to an mcpledger collector, with personal data masked first.
+`@modelcontextprotocol/sdk`) and sends it to an MCPLedger collector, with personal data masked first.
 
 ```sh
 npm install @mcpledger/sdk

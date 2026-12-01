@@ -59,7 +59,7 @@ const NAV: [Page, string, string][] = [
 
 function doc(title: string, inner: string, extraCss = "") {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)} · mcpledger</title><style>${CSS}${extraCss}</style></head><body>${inner}</body></html>`;
+<title>${esc(title)} · MCPLedger</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' width='64' height='64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cg transform='translate%286 6%29 scale%280.8125%29'%3E%3Crect x='8' y='4' width='40' height='52' rx='6' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Cpath d='M17 18 H39 M17 28 H39 M17 38 H29' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='46' r='14' fill='%2322c55e'/%3E%3Cpath d='M40 46 l4.5 4.5 L53 41' stroke='%23fff' stroke-width='3.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E"><style>${CSS}${extraCss}</style></head><body>${inner}</body></html>`;
 }
 
 /** The app frame: dark sidebar, then the page title with the chain status pill, then the page. */
@@ -68,7 +68,7 @@ export function layout(title: string, body: string, shell?: Shell, opts: { actio
   const nav = NAV.map(([key, href, label]) => `<a href="${href}"${key === shell.page ? ` class="on" aria-current="page"` : ""}>${label}</a>`).join("");
   return doc(
     title,
-    `<div class="app"><aside class="side"><a class="brand" href="/"><i></i>mcpledger</a>
+    `<div class="app"><aside class="side"><a class="brand" href="/"><svg class="mark" viewBox="0 0 64 64" width="22" height="22" aria-hidden="true"><rect x="8" y="4" width="40" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="5"/><path d="M17 18H39M17 28H39M17 38H29" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="46" cy="46" r="14" fill="#22c55e"/><path d="M40 46l4.5 4.5L53 41" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>MCP</b>Ledger</span></a>
 <div class="proj" title="More projects come later"><small>Project</small><b>${esc(shell.project)}</b></div>
 <nav class="nav">${nav}</nav><a class="out" href="/logout">Log out</a></aside>
 <main class="content"><div class="bar"><h1>${esc(title)}</h1><div class="bar">${opts.actions ?? ""}${statusPill(shell.chain)}</div></div>${body}</main></div>`,
@@ -79,7 +79,7 @@ export function layout(title: string, body: string, shell?: Shell, opts: { actio
 export function loginPage(error?: string) {
   return layout(
     "Log in",
-    `<form class="login box" method="post" action="/login"><div class="brand" style="color:var(--ink)"><i></i>mcpledger</div>
+    `<form class="login box" method="post" action="/login"><div class="brand" style="color:var(--ink)"><svg class="mark" viewBox="0 0 64 64" width="22" height="22" aria-hidden="true"><rect x="8" y="4" width="40" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="5"/><path d="M17 18H39M17 28H39M17 38H29" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="46" cy="46" r="14" fill="#22c55e"/><path d="M40 46l4.5 4.5L53 41" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>MCP</b>Ledger</span></div>
 <h1>Open your project</h1>${error ? `<p class="err">${esc(error)}</p>` : ""}
 <label>Project API key<input name="key" type="password" autocomplete="off" required></label>
 <button>Open</button><p class="muted">You stay logged in through a session cookie that scripts cannot read.</p></form>`,

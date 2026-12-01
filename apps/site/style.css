@@ -27,7 +27,8 @@ code, pre { font-family: var(--mono); }
 .top { background: var(--side); position: sticky; top: 0; z-index: 10; }
 .top .row { height: 64px; }
 .logo { display: inline-flex; align-items: center; gap: 8px; font-weight: 650; font-size: 18px; color: #fff; text-decoration: none; letter-spacing: -0.01em; }
-.logo i { width: 10px; height: 10px; border-radius: 3px; background: #22c55e; display: inline-block; }
+.logo .mark { flex: none; }
+.logo b { font-weight: 800; }
 .links { display: flex; align-items: center; gap: 8px; }
 .links a { color: var(--side-text); text-decoration: none; font-size: 15px; padding: 8px 12px; border-radius: 8px; }
 .links a:hover { background: #1e293b; color: #fff; }

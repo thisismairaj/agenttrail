@@ -1,4 +1,4 @@
-# Deploying the mcpledger collector
+# Deploying the MCPLedger collector
 
 The collector is one Node service and a Postgres database. Run both in your own cloud account and region; nothing is
 sent anywhere else.

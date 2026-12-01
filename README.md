@@ -1,4 +1,6 @@
-# mcpledger
+<img src="docs/brand/mcpledger-wordmark-light.png" alt="MCPLedger" height="56">
+
+# MCPLedger
 
 A bank statement for your AI agents: every action they take on your systems, in order, in a record nobody can
 quietly edit.
@@ -16,7 +18,7 @@ disputing a refund, or your own team after a mistake. Most teams cannot answer. 
 across chat histories and app logs, often with card numbers in plain text, and anyone with database access could
 change them afterwards.
 
-**What mcpledger does.** You add one line to your MCP server. From then on:
+**What MCPLedger does.** You add one line to your MCP server. From then on:
 - Every tool call is written down: who asked, which assistant, which action, the details, whether it worked, how
   long it took.
 - Card numbers, IBANs, emails, passwords and API keys are masked *inside your server*, before anything is stored.
@@ -44,7 +46,7 @@ keep data in their own country.
 **Does it make us compliant?** Not by itself, and no tool can honestly claim that. What it gives you is the
 evidence auditors ask for. Standards such as PCI DSS (requirement 10, logging access to cardholder data),
 SOC 2 and ISO 27001 expect a record of who accessed sensitive systems and what they did. An AI agent acting
-through an MCP server is a new kind of access that most teams do not record yet. mcpledger records it, masks it,
+through an MCP server is a new kind of access that most teams do not record yet. MCPLedger records it, masks it,
 and makes tampering visible. You can also set how long records are kept (retention), for data-minimisation rules.
 
 **What it is not.** It does not watch the AI's conversation or judge its answers (that is LLM observability, a

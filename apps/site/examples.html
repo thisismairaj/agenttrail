@@ -3,14 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Examples: mcpledger on real MCP servers</title>
+  <title>Examples: MCPLedger on real MCP servers</title>
   <meta name="description" content="mcpledger on real MCP servers: PayPal's and Stripe's official agent toolkits, and your own payments server. The code we ran and what the audit log recorded.">
+  <link rel="icon" type="image/svg+xml" href="img/mcpledger-app-icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="top">
     <div class="wrap row">
-      <a class="logo" href="./"><i></i>mcpledger</a>
+      <a class="logo" href="./"><svg class="mark" viewBox="0 0 64 64" width="24" height="24" aria-hidden="true"><rect x="8" y="4" width="40" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="5"/><path d="M17 18H39M17 28H39M17 38H29" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="46" cy="46" r="14" fill="#22c55e"/><path d="M40 46l4.5 4.5L53 41" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>MCP</b>Ledger</span></a>
       <nav class="links"><a href="./#what">What it does</a><a href="examples.html">Examples</a><a href="quickstart.html">Quickstart</a><a href="https://github.com/thisismairaj/mcpledger">GitHub</a>
         <a class="btn small" href="./#partner">Become a design partner</a></nav>
     </div>
@@ -18,8 +21,8 @@
 
   <main class="wrap doc qs">
     <p class="eyebrow">Examples</p>
-    <h1>mcpledger on real MCP servers</h1>
-    <p class="lead">mcpledger goes inside an MCP server built with the official TypeScript or Python SDK. That covers the
+    <h1>MCPLedger on real MCP servers</h1>
+    <p class="lead">MCPLedger goes inside an MCP server built with the official TypeScript or Python SDK. That covers the
       servers you write yourself, and the official agent toolkits that payment companies publish as packages. Below is the
       code we ran and what the audit log recorded.</p>
     <ol class="toc">
@@ -43,7 +46,7 @@
 instrument(server, { apiKey: process.env.MCPLEDGER_KEY!, endpoint: process.env.MCPLEDGER_ENDPOINT! });
 <span class="k">await</span> server.connect(<span class="k">new</span> StdioServerTransport());</code></pre>
     <p>We connected a test MCP client and called <code>list_invoices</code>, then <code>create_invoice</code> for a
-      customer's email address. This is the event mcpledger stored for the invoice, as it appears in the export:</p>
+      customer's email address. This is the event MCPLedger stored for the invoice, as it appears in the export:</p>
     <pre class="code"><code>{
   <span class="s">"seq"</span>: 6,
   <span class="s">"client_name"</span>: <span class="s">"example-client"</span>,
@@ -63,13 +66,13 @@ instrument(server, { apiKey: process.env.MCPLEDGER_KEY!, endpoint: process.env.M
       intact: 6 events from three test runs of two calls each.</p>
     <p class="note">One thing we learned. We ran this with a made-up PayPal token, so PayPal answered both calls with a 401.
       The toolkit passes that back as a normal result rather than an MCP error, so the events say <code>"ok"</code>.
-      mcpledger records the status the server reports. To see the API failure itself, the toolkit would have to mark the
+      MCPLedger records the status the server reports. To see the API failure itself, the toolkit would have to mark the
       result as an error.</p>
 
     <h2 id="stripe">2. Stripe Agent Toolkit</h2>
     <p>Stripe's official package <code>@stripe/agent-toolkit</code> has <code>StripeAgentToolkit</code>, also an MCP server
       built on the official TypeScript SDK. It registers Stripe's tools when you call <code>initialize()</code>, and runs
-      each call through Stripe's own MCP service. mcpledger catches tools registered after <code>instrument()</code>, so the
+      each call through Stripe's own MCP service. MCPLedger catches tools registered after <code>instrument()</code>, so the
       order does not matter. We tested version 0.9.1.</p>
     <pre class="code"><code><span class="k">import</span> { StripeAgentToolkit } <span class="k">from</span> <span class="s">"@stripe/agent-toolkit/modelcontextprotocol"</span>;
 <span class="k">import</span> { StdioServerTransport } <span class="k">from</span> <span class="s">"@modelcontextprotocol/sdk/server/stdio.js"</span>;
@@ -84,7 +87,7 @@ instrument(server, { apiKey: process.env.MCPLEDGER_KEY!, endpoint: process.env.M
       secret key.</p>
 
     <h2 id="own">3. Your own payments server</h2>
-    <p>This is the case mcpledger is built for: your team writes an MCP server over your own systems, and agents use it to
+    <p>This is the case MCPLedger is built for: your team writes an MCP server over your own systems, and agents use it to
       look up customers, issue refunds or freeze cards. The screenshot below is from such a server, our demo
       <code>payments-ops</code>, with an alert rule on refunds above 500.</p>
     <figure class="shot">
@@ -106,7 +109,7 @@ instrument(server, { apiKey: process.env.MCPLEDGER_KEY!, endpoint: process.env.M
   </main>
 
   <footer class="wrap foot">
-    <p>mcpledger. Built for teams who need to answer for what their agents did.</p>
+    <p>MCPLedger. Built for teams who need to answer for what their agents did.</p>
     <p><a href="examples.html">Examples</a> · <a href="quickstart.html">Quickstart</a> · <a href="privacy.html">Privacy</a></p>
   </footer>
 </body>

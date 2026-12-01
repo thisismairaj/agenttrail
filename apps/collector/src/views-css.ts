@@ -10,7 +10,7 @@ a{color:var(--ink)}code,pre,.mono{font-family:var(--mono);font-size:12.5px}
 .app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
 .side{background:var(--side);color:var(--side-text);padding:24px 16px;display:flex;flex-direction:column;gap:24px}
 .brand{display:flex;align-items:center;gap:8px;color:#fff;font-weight:650;font-size:16px;letter-spacing:-.01em;text-decoration:none}
-.brand i{width:10px;height:10px;border-radius:3px;background:#22c55e;display:inline-block}
+.brand .mark{flex:none}.brand b{font-weight:800}
 .proj{border:1px solid #1e293b;border-radius:10px;padding:8px 12px}.proj small{display:block;color:var(--side-dim);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
 .proj b{color:#fff;font-weight:600;display:block;overflow-wrap:anywhere}
 .nav{display:flex;flex-direction:column;gap:4px}

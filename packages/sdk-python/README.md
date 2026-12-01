@@ -1,6 +1,6 @@
-# mcpledger (Python)
+# MCPLedger (Python)
 
-Records every tool call your Python MCP server handles and sends it to an mcpledger collector: who called,
+Records every tool call your Python MCP server handles and sends it to an MCPLedger collector: who called,
 which tool, the arguments, the result status, how long it took. Personal data is masked inside your server
 before anything is sent.
 
