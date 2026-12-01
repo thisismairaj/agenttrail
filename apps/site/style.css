@@ -59,6 +59,7 @@ h3 { font-size: 18px; margin: 0 0 8px; color: var(--ink); font-weight: 600; }
 .spaced { margin-top: 32px; }
 
 .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.grid.three { grid-template-columns: repeat(3, 1fr); }
 .card { border: 1px solid var(--line); border-radius: 10px; padding: 24px; background: #fff; }
 .card p { margin: 0; color: var(--muted); font-size: 16px; }
 .card h3::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; background: var(--ink); margin-right: 8px; vertical-align: 2px; }
@@ -131,7 +132,7 @@ main > section.partner { margin-top: 112px; }
   main > section.hero { padding-top: 40px; }
   .links a:not(.btn) { display: none; }
   .links a.btn.small { font-size: 14px; padding: 8px 12px; }
-  .grid, .split, .partner { grid-template-columns: 1fr; }
+  .grid, .grid.three, .split, .partner { grid-template-columns: 1fr; }
   .split { gap: 32px; }
   .partner { gap: 24px; padding-top: 32px; padding-bottom: 32px; border-left: 0; border-right: 0; border-radius: 0; }
   main > section.partner { margin-top: 80px; }

@@ -27,10 +27,32 @@
       <p class="works">Works with any MCP server built with the official TypeScript or Python SDK, whichever client calls it:
         Claude, Cursor, Codex or your own agent. <a href="examples.html">See it on PayPal's and Stripe's toolkits</a>.</p>
       <figure class="shot">
-        <img src="img/session.png" width="1280" height="790" alt="One agent session in the mcpledger dashboard. A green pill says Chain intact, 222 events. User ops-sara, client claude-desktop 1.0, server payments-ops 0.4.1, 3 calls, 1 failed. A timeline: lookup_customer ok, then issue_refund failed because a refund of 900 needs a second approver, marked with the alert Refund over 500 and its arguments shown, then issue_refund ok. Each call shows its time, duration, sequence number and hash.">
+        <img src="img/session.png" width="1280" height="790" alt="One agent session in the mcpledger dashboard. A green pill says Chain intact, 60 events. User ops-sara, client claude-desktop 1.0, server payments-ops 0.4.1, 3 calls, 1 failed. A timeline: lookup_customer ok, then issue_refund failed because a refund of 900 needs a second approver, marked with the alert Refund over 500 and its arguments shown, then issue_refund ok. Each call shows its time, duration, sequence number and hash.">
         <figcaption>A session from a demo payments-operations MCP server: who asked, each tool call in order, the alert it
           fired, the masked arguments, and the chain check at the top.</figcaption>
       </figure>
+    </section>
+
+    <section class="wrap" id="why">
+      <h2>New to this? The short version</h2>
+      <div class="grid three">
+        <article class="card">
+          <h3>1. AI assistants now take actions</h3>
+          <p>Claude, ChatGPT and Cursor can do things, not just answer. A company lets them by writing an
+            <strong>MCP server</strong>: a small program that offers actions such as "look up a customer", "issue a refund"
+            or "freeze a card". Each action the assistant takes is a <strong>tool call</strong>.</p>
+        </article>
+        <article class="card">
+          <h3>2. Someone will ask what the agent did</h3>
+          <p>An auditor, a regulator, a customer disputing a refund, or your own team after a mistake. "What did the agent
+            do, for whom, with which data, and can you prove it?" Most teams cannot answer today.</p>
+        </article>
+        <article class="card">
+          <h3>3. mcpledger keeps the record</h3>
+          <p>Think of it as a bank statement for your AI agents: every action in order, card numbers and emails masked,
+            and a record nobody can quietly edit. If someone changes one entry, the check names it.</p>
+        </article>
+      </div>
     </section>
 
     <section class="wrap" id="what">
@@ -56,7 +78,7 @@
         </article>
       </div>
       <figure class="shot spaced">
-        <img src="img/overview.png" width="1280" height="595" loading="lazy" alt="mcpledger overview for the last 7 days: 61 tool calls, 9 failed (14.8%), 11 sessions, 3 users, 5 tools used, each with the change against the previous 7 days, and a chart of calls per day with failures in red.">
+        <img src="img/overview.png" width="1280" height="595" loading="lazy" alt="mcpledger overview for the last 7 days: 60 tool calls, 10 failed (16.7%), 25 sessions, 3 users, 5 tools used, and a chart of calls per day with failures in red.">
         <figcaption>The overview, with the same demo data: totals against the previous period, and calls per day.</figcaption>
       </figure>
     </section>
@@ -102,6 +124,34 @@ print(<span class="s">f"intact up to seq {seq}, hash {prev}"</span>)</code></pre
       <p class="note">The last line matches the head we kept, so nothing after it was cut either.</p>
     </section>
 
+    <section class="wrap" id="safe">
+      <h2>Is my data safe? Does it make us compliant?</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Your data can stay in your cloud</h3>
+          <p>The collector is one Node service and Postgres. Run it in your own account and region and no tool-call data
+            leaves your infrastructure. The code is open source (MIT), so your security team can read all of it.</p>
+        </article>
+        <article class="card">
+          <h3>Masked before it is stored</h3>
+          <p>Card numbers, IBANs, emails, and fields named like passwords, tokens, keys, PINs and card codes are masked
+            inside your own server process, then again at the collector. Free text such as a name or address in an ordinary
+            field is not caught on its own: list those field names and they are masked too.</p>
+        </article>
+        <article class="card">
+          <h3>Evidence for auditors, not a certificate</h3>
+          <p>No tool makes you compliant by itself. PCI DSS (requirement 10), SOC 2 and ISO 27001 expect a record of who
+            accessed sensitive systems and what they did. An agent acting through MCP is a new kind of access most teams do
+            not record yet. mcpledger records it, masks it, makes tampering visible, and keeps it only as long as you set.</p>
+        </article>
+        <article class="card">
+          <h3>Never breaks your tools</h3>
+          <p>If the collector is down, tool calls carry on as normal and the events are dropped after three retries.
+            Neither SDK ever throws into your server.</p>
+        </article>
+      </div>
+    </section>
+
     <section class="wrap split">
       <div>
         <h2>Who it is for</h2>
@@ -114,7 +164,7 @@ print(<span class="s">f"intact up to seq {seq}, hash {prev}"</span>)</code></pre
         </ul>
       </div>
       <figure class="shot">
-        <img src="img/audit.png" width="1280" height="365" loading="lazy" alt="mcpledger audit log: a green banner says Chain intact, all 222 events match their hashes. Below it the chain head: newest event #222 with its full hash, a Copy seq and hash button, and a note to keep it somewhere the database admins cannot write.">
+        <img src="img/audit.png" width="1280" height="365" loading="lazy" alt="mcpledger audit log: a green banner says Chain intact, all 60 events match their hashes. Below it the chain head: newest event #60 with its full hash, a Copy seq and hash button, and a note to keep it somewhere the database admins cannot write.">
         <figcaption>The audit log: the chain check, and the newest link with a copy button so you can keep it elsewhere.</figcaption>
       </figure>
     </section>
